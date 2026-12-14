@@ -1,0 +1,241 @@
+---
+import business from '../data/business';
+import { mainNav, bookHref } from '../data/navigation';
+import SmileStroke from './SmileStroke.astro';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => current === href || current.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label={`${business.name}, home`}>
+    <span class="brand__name">{business.shortName}</span>
+    <SmileStroke variant="logo" class="brand__smile" />
+    <span class="brand__sub">Family Dental, Austin TX</span>
+  </a>
+
+  <nav class="nav" aria-label="Main">
+    <ul>
+      {
+        mainNav.map((link) => (
+          <li>
+            <a class="smile-link" href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <a class="phone" href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
+  <a class="btn header-cta" href={bookHref}>Book an appointment</a>
+
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+    <span class="sr-only">Menu</span>
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+      <path class="bar bar--1" d="M3 8h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      <path class="bar bar--2" d="M3 13.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      <path class="bar bar--3" d="M3 19h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Main (mobile)">
+      <ul>
+        <li><a href="/" aria-current={current === '/' ? 'page' : undefined}>Home</a></li>
+        {
+          mainNav.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a class="btn" href={bookHref}>Book an appointment</a>
+    <a class="mobile-menu__phone" href={`tel:${business.phoneE164}`}>Call {business.phoneDisplay}</a>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      document.body.classList.toggle('menu-open', open);
+      if (open) menu.querySelector<HTMLElement>('a')?.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Close if the screen grows past the mobile breakpoint
+    matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 22px var(--gutter);
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.45rem;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  }
+
+  .brand :global(.brand__smile) {
+    width: 72px;
+    height: 10px;
+    margin: 3px 0 0 2px;
+  }
+
+  .brand__sub {
+    font-size: 0.78rem;
+    color: var(--color-action);
+    margin-top: 4px;
+  }
+
+  .nav {
+    margin-left: auto;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 500;
+  }
+
+  .nav a {
+    display: inline-block;
+    padding: 4px 0;
+  }
+
+  .phone {
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .phone:hover {
+    text-decoration: underline;
+  }
+
+  .menu-toggle {
+    display: none;
+    margin-left: auto;
+    padding: 8px;
+    background: none;
+    border: 0;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .bar {
+    transition: transform 0.25s ease, opacity 0.2s ease;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+
+  .menu-toggle[aria-expanded='true'] .bar--1 {
+    transform: translateY(5.5px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .bar--2 {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded='true'] .bar--3 {
+    transform: translateY(-5.5px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 12px var(--gutter) 32px;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-surface);
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu ul {
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-menu li a {
+    display: block;
+    padding: 10px 0;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    text-decoration: none;
+  }
+
+  .mobile-menu li a[aria-current='page'] {
+    color: var(--color-action);
+  }
+
+  .mobile-menu__phone {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .nav,
+    .phone,
+    .header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 861px) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>

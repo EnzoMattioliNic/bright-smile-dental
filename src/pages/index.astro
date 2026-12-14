@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import business from '../data/business';
+---
+
+<BaseLayout description="Gentle, unhurried family dentistry in South Austin, TX. Cleanings, whitening, implants, and same-week appointments.">
+  <section class="placeholder">
+    <h1>{business.tagline}</h1>
+    <p>The full home page arrives in the next stages. For now this page checks the theme, header, and footer.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .placeholder {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(40px, 8vw, 120px) var(--gutter);
+    min-height: 50vh;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 9vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    max-width: 12ch;
+  }
+
+  p {
+    font-size: var(--text-lead);
+    max-width: 40ch;
+  }
+</style>

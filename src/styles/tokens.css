@@ -1,0 +1,31 @@
+/*
+ * Theme tokens: colors, fonts and spacing.
+ * For a new client, change the values here; components only use these names.
+ */
+:root {
+  /* Colors */
+  --color-bg: #f2f4ef;          /* limestone */
+  --color-surface: #dce1d8;     /* stone */
+  --color-text: #12302c;        /* ink */
+  --color-action: #0f6e66;      /* spring */
+  --color-action-deep: #0b4a44; /* spring-deep */
+  --color-soft: #a9dcd3;        /* pool */
+  --color-accent: #e8b23a;      /* sun: only for the hand-drawn smile stroke */
+  --color-on-action: #ffffff;
+
+  /* Fonts */
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  /* Type scale */
+  --text-body: 1.0625rem; /* 17px */
+  --text-small: 0.9375rem;
+  --text-lead: clamp(1.08rem, 1.3vw, 1.25rem);
+
+  /* Layout */
+  --gutter: clamp(20px, 4vw, 64px);
+  --max-width: 1440px;
+  --header-height: 88px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
