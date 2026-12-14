@@ -55,7 +55,7 @@ const business: Business = {
   smilesCount: 4000,
   languages: ['English', 'Spanish'],
   social: [],
-  siteUrl: 'https://bright-smile-dental.vercel.app',
+  siteUrl: 'https://bright-smile-dental-orpin.vercel.app',
 };
 
 export default business;
