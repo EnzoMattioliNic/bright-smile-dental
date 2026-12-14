@@ -4,18 +4,19 @@ import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource-variable/hanken-grotesk';
 import '../styles/tokens.css';
 import '../styles/global.css';
-import business from '../data/business';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Seo from '../components/Seo.astro';
 
 interface Props {
   title?: string;
   description: string;
+  image?: string;
   noindex?: boolean;
+  jsonLd?: object[];
 }
 
-const { title, description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${business.name}` : business.name;
+const { title, description, image, noindex = false, jsonLd = [] } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,9 +24,7 @@ const fullTitle = title ? `${title} | ${business.name}` : business.name;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    {(business.isDemo || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <Seo title={title} description={description} image={image} noindex={noindex} jsonLd={jsonLd} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0B4A44" />
   </head>

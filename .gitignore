@@ -28,3 +28,5 @@ pnpm-debug.log*
 
 # local Claude Code settings
 .claude/
+
+.vercel
