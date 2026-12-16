@@ -1,6 +1,6 @@
 ---
 import business from '../data/business';
-import { mainNav, bookHref } from '../data/navigation';
+import { mainNav, bookHref, patientLinks } from '../data/navigation';
 import { formatHours } from '../lib/hours';
 import SmileStroke from './SmileStroke.astro';
 
@@ -49,6 +49,7 @@ const { street, city, region, postalCode } = business.address;
       <ul>
         <li><a href="/">Home</a></li>
         {mainNav.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        {patientLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
         <li><a href={bookHref}>Book an appointment</a></li>
       </ul>
     </nav>

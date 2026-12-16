@@ -1,0 +1,340 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PebblePhoto from '../components/PebblePhoto.astro';
+import SmileStroke from '../components/SmileStroke.astro';
+import FinalCta from '../components/FinalCta.astro';
+import girlMother from '../assets/photos/girl-mother.jpg';
+
+// The visit, in order.
+const steps = [
+  {
+    title: 'Check in, paperwork already done',
+    time: 'About 5 minutes',
+    text: 'We text you a short form before your visit, so there’s no clipboard in the waiting room. Just say hi at the front desk.',
+  },
+  {
+    title: 'A conversation, not a questionnaire',
+    time: 'About 10 minutes',
+    text: 'Your dentist sits down with you first. What’s bothering you, what’s worked before, what hasn’t, and what you’d like to get out of today.',
+  },
+  {
+    title: 'Exam and X-rays',
+    time: 'About 15 minutes',
+    text: 'A full look at your teeth, gums, and bite, plus low-dose digital X-rays you can see on the screen while we explain them.',
+  },
+  {
+    title: 'A gentle cleaning',
+    time: 'About 30 minutes',
+    text: 'Your hygienist cleans and polishes at your pace. Raise a hand any time you want a break.',
+  },
+  {
+    title: 'Your plan, with no pressure',
+    time: 'About 5 minutes',
+    text: 'If anything needs attention, you get options, prices with insurance applied, and time to think. Nothing happens until you say so.',
+  },
+];
+
+const bring = [
+  'Your insurance card, or a photo of it',
+  'A photo ID',
+  'A list of medications you take',
+  'Glasses, if you need them to read',
+  'Any questions you’ve been saving up',
+];
+
+const comforts = [
+  { title: 'A hand signal for “stop.”', text: 'Agree on it before we start. We’ll pause right away, every time.' },
+  { title: 'Headphones and a blanket.', text: 'Bring your own playlist or borrow ours. The blanket is weighted.' },
+  { title: 'Numbing that actually works.', text: 'Numbing gel first, then we check that you can’t feel anything before we begin.' },
+  { title: 'Nitrous oxide, if you want it.', text: 'Laughing gas helps you relax and wears off within minutes, so you can drive yourself home.' },
+];
+---
+
+<BaseLayout
+  title="Your First Visit"
+  description="What happens at your first visit to Bright Smile Family Dental in South Austin: how long it takes, what to bring, and how we help nervous patients feel at ease."
+>
+  <header class="fv-intro">
+    <h1>
+      Your first visit, step by step.
+      <SmileStroke variant="headline" animate class="fv-intro__smile" />
+    </h1>
+    <p>
+      Plan on about <strong>60 to 75 minutes</strong>. You’ll leave knowing exactly where your teeth stand, with no
+      surprises and no pressure.
+    </p>
+  </header>
+
+  <section class="steps" aria-labelledby="steps-title">
+    <h2 id="steps-title" class="sr-only">What happens, in order</h2>
+    <ol>
+      {
+        steps.map((step) => (
+          <li class="reveal">
+            <h3>{step.title}</h3>
+            <p class="steps__time">{step.time}</p>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="bring" aria-labelledby="bring-title">
+    <div>
+      <h2 id="bring-title">What to bring</h2>
+      <ul>{bring.map((item) => <li>{item}</li>)}</ul>
+    </div>
+    <PebblePhoto
+      class="bring__photo"
+      src={girlMother}
+      alt="A young girl grinning up at her mother"
+      shape="b"
+      ring
+      ratio="1"
+      parallax={-0.04}
+      sizes="(max-width: 860px) 60vw, 26vw"
+      widths={[300, 500, 700]}
+      focus="45% 35%"
+    />
+  </section>
+
+  <section class="nervous" aria-labelledby="nervous-title">
+    <div class="nervous__intro">
+      <h2 id="nervous-title">Nervous about the dentist?</h2>
+      <p>
+        You’re in good company. Many of our new patients tell us they put off coming in because of a bad experience
+        somewhere else. Here’s what we do about it.
+      </p>
+    </div>
+    <dl>
+      {
+        comforts.map((c) => (
+          <div class="reveal">
+            <dt>{c.title}</dt>
+            <dd>{c.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <FinalCta title="Ready to book your first visit?" />
+</BaseLayout>
+
+<style>
+  .fv-intro,
+  .steps,
+  .bring {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .fv-intro {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    padding-top: clamp(32px, 5vw, 72px);
+    padding-bottom: clamp(56px, 7vw, 110px);
+  }
+
+  h1 {
+    grid-column: 1 / span 8;
+    position: relative;
+    margin: 0 0 56px;
+    font-size: clamp(3rem, 8vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  h1 :global(.fv-intro__smile) {
+    position: absolute;
+    left: 0.1em;
+    bottom: -0.5em;
+    width: min(5em, 70%);
+    height: 0.65em;
+  }
+
+  .fv-intro p {
+    grid-column: 7 / -1;
+    margin: 0;
+    font-size: var(--text-lead);
+    max-width: 40ch;
+  }
+
+  .fv-intro strong {
+    font-weight: 650;
+    color: var(--color-action-deep);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-variation-settings: 'opsz' 96, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .steps {
+    padding-bottom: clamp(72px, 9vw, 140px);
+  }
+
+  .steps ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .steps li {
+    counter-increment: step;
+    padding-top: 20px;
+    border-top: 2px solid var(--color-action);
+  }
+
+  .steps li:nth-child(even) {
+    margin-top: 48px;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
+    line-height: 1;
+    color: var(--color-accent);
+    margin-bottom: 16px;
+  }
+
+  .steps h3 {
+    margin: 0;
+    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+    line-height: 1.15;
+  }
+
+  .steps__time {
+    margin: 8px 0 10px;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-action);
+  }
+
+  .steps p:last-child {
+    margin: 0;
+  }
+
+  .bring {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    align-items: center;
+    padding-bottom: clamp(72px, 9vw, 140px);
+  }
+
+  .bring > div {
+    grid-column: 2 / span 5;
+  }
+
+  .bring ul {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bring li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-surface);
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  }
+
+  .bring :global(.bring__photo) {
+    grid-column: 8 / span 4;
+    color: var(--color-accent);
+  }
+
+  .nervous {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    background: var(--color-action-deep);
+    color: var(--color-bg);
+    padding: clamp(64px, 8vw, 120px) max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
+  }
+
+  .nervous__intro {
+    grid-column: 1 / span 5;
+  }
+
+  .nervous h2 {
+    color: #fff;
+  }
+
+  .nervous__intro p {
+    color: var(--color-soft);
+    max-width: 40ch;
+  }
+
+  .nervous dl {
+    grid-column: 7 / -1;
+    margin: 0;
+    display: grid;
+    gap: 28px;
+  }
+
+  .nervous dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+    color: #fff;
+  }
+
+  .nervous dd {
+    margin: 4px 0 0;
+    color: var(--color-soft);
+    max-width: 48ch;
+  }
+
+  @media (max-width: 1100px) {
+    .steps ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .steps li:nth-child(even) {
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .fv-intro,
+    .bring,
+    .nervous {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    h1,
+    .fv-intro p,
+    .bring > div,
+    .nervous__intro,
+    .nervous dl {
+      grid-column: 1;
+    }
+
+    .steps ol {
+      grid-template-columns: 1fr;
+    }
+
+    .bring :global(.bring__photo) {
+      grid-column: 1;
+      width: 60%;
+      justify-self: end;
+      margin-top: 40px;
+    }
+
+    .nervous dl {
+      margin-top: 32px;
+    }
+  }
+</style>
