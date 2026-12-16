@@ -14,4 +14,23 @@ const testimonials = defineCollection({
   }),
 });
 
-export const collections = { testimonials };
+/** One file per service with its own page. The Markdown body is "What to expect at your visit". */
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      heroImage: image(),
+      heroAlt: z.string(),
+      heroFocus: z.string().optional(),
+      duration: z.string(),
+      idealFor: z.array(z.string()),
+      faq: z.array(z.object({ q: z.string(), a: z.string() })),
+      order: z.number(),
+      seoTitle: z.string(),
+      seoDescription: z.string(),
+    }),
+});
+
+export const collections = { testimonials, services };

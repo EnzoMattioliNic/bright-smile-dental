@@ -7,11 +7,14 @@ import SmileStroke from './SmileStroke.astro';
 interface Props {
   title?: string;
   text?: string;
+  /** Booking link, e.g. /book?service=teeth-whitening */
+  bookUrl?: string;
 }
 
 const {
   title = 'New patients welcome. Nervous ones especially.',
   text = 'Tell us what works for your family and we’ll find a time, usually within the same week.',
+  bookUrl = bookHref,
 } = Astro.props;
 
 const hours = formatHours(business.hours);
@@ -23,7 +26,7 @@ const hours = formatHours(business.hours);
     <SmileStroke variant="headline" class="final-cta__smile" />
     <p>{text}</p>
     <div class="final-cta__actions">
-      <a class="btn" href={bookHref}>Book an appointment</a>
+      <a class="btn" href={bookUrl}>Book an appointment</a>
       <a class="final-cta__call" href={`tel:${business.phoneE164}`}>or call {business.phoneDisplay}</a>
     </div>
     <p class="final-cta__hours">

@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceHighlights from '../../components/ServiceHighlights.astro';
+import FinalCta from '../../components/FinalCta.astro';
+
+// Services we offer that don't need a page of their own.
+const otherServices = [
+  { name: 'Fillings', text: 'Tooth-colored fillings that blend in, usually done in a single visit.' },
+  { name: 'Kids’ dentistry', text: 'First visits from age one, sealants, and fluoride, with a lot of patience.' },
+  { name: 'Invisalign', text: 'Clear aligners for teens and adults, with check-ins every six to eight weeks.' },
+  { name: 'Emergency visits', text: 'Same-day care for toothaches, chipped teeth, and knocked-out teeth.' },
+  { name: 'Crowns and bridges', text: 'Natural-looking restorations for cracked, worn, or missing teeth.' },
+  { name: 'Night guards', text: 'Custom guards that protect your teeth if you clench or grind.' },
+];
+---
+
+<BaseLayout
+  title="Dental Services"
+  description="Cleanings, whitening, implants, fillings, kids’ dentistry, and more, all under one roof at our South Austin family dental office."
+>
+  <header class="svc-intro">
+    <h1>Care for every age, under one roof.</h1>
+    <p>
+      Most families see us for cleanings and checkups. When something more is needed, we explain your options in plain
+      language, give you a written price, and never rush the decision.
+    </p>
+  </header>
+
+  <ServiceHighlights showIntro={false} />
+
+  <section class="others" aria-labelledby="others-title">
+    <h2 id="others-title">We also offer</h2>
+    <ul>
+      {
+        otherServices.map((s) => (
+          <li class="reveal">
+            <strong>{s.name}</strong>
+            <span>{s.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <FinalCta
+    title="Not sure what you need?"
+    text="Start with a regular checkup. We’ll look at everything and tell you honestly what can wait and what can’t."
+  />
+</BaseLayout>
+
+<style>
+  .svc-intro {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(32px, 5vw, 72px) var(--gutter) 0;
+  }
+
+  h1 {
+    max-width: 12ch;
+    margin: 0 0 28px;
+    font-size: clamp(3rem, 8vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .svc-intro p {
+    max-width: 46ch;
+    margin: 0 0 0 auto;
+    font-size: var(--text-lead);
+  }
+
+  .others {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--gutter) clamp(80px, 10vw, 140px);
+  }
+
+  .others h2 {
+    grid-column: 1 / span 4;
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-variation-settings: 'opsz' 96, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .others ul {
+    grid-column: 6 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .others strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 860px) {
+    .svc-intro p {
+      margin-left: 0;
+    }
+
+    .others {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .others h2,
+    .others ul {
+      grid-column: 1;
+    }
+
+    .others ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

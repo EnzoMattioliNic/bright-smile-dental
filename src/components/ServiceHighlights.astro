@@ -1,32 +1,33 @@
 ---
+import { getCollection } from 'astro:content';
 import SmileStroke from './SmileStroke.astro';
 
-// Stage 5 replaces this list with the `services` content collection.
-const services = [
-  {
-    title: 'Teeth cleaning',
-    href: '/services/teeth-cleaning',
-    summary: 'A gentle, thorough cleaning and checkup every six months. We go at your pace and explain what we see.',
-  },
-  {
-    title: 'Teeth whitening',
-    href: '/services/teeth-whitening',
-    summary: 'In-office or take-home whitening that brightens several shades without the sensitivity you’ve heard about.',
-  },
-  {
-    title: 'Dental implants',
-    href: '/services/dental-implants',
-    summary: 'A permanent replacement for a missing tooth that looks, feels, and chews like the real thing.',
-  },
-];
+interface Props {
+  /** Show the heading and "See all services" link (Home). Off on /services, which has its own heading. */
+  showIntro?: boolean;
+}
+
+const { showIntro = true } = Astro.props;
+
+const services = (await getCollection('services'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({ title: s.data.title, summary: s.data.summary, href: `/services/${s.id}` }));
 ---
 
-<section class="services" aria-labelledby="services-title">
-  <div class="services__intro reveal">
-    <h2 id="services-title">Everything your family needs, under one roof.</h2>
-    <p>From a toddler’s first visit to a grandparent’s implant, we handle it here, with the same unhurried care.</p>
-    <a class="smile-link" href="/services">See all services</a>
-  </div>
+<section
+  class:list={['services', { 'services--bare': !showIntro }]}
+  aria-labelledby={showIntro ? 'services-title' : undefined}
+  aria-label={showIntro ? undefined : 'Our main services'}
+>
+  {
+    showIntro && (
+      <div class="services__intro reveal">
+        <h2 id="services-title">Everything your family needs, under one roof.</h2>
+        <p>From a toddler’s first visit to a grandparent’s implant, we handle it here, with the same unhurried care.</p>
+        <a class="smile-link" href="/services">See all services</a>
+      </div>
+    )
+  }
 
   <ul class="services__list">
     {
@@ -81,6 +82,14 @@ const services = [
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  .services--bare {
+    padding-top: clamp(40px, 5vw, 72px);
+  }
+
+  .services--bare .services__list {
+    grid-column: 3 / -1;
   }
 
   .services__list li + li {
@@ -146,7 +155,8 @@ const services = [
       margin-bottom: 24px;
     }
 
-    .services__list {
+    .services__list,
+    .services--bare .services__list {
       grid-column: 1;
     }
   }

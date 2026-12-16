@@ -1,0 +1,116 @@
+---
+/** Questions and answers that open and close natively (<details>), no JavaScript needed. */
+interface Props {
+  items: { q: string; a: string }[];
+  title?: string;
+  /** Heading id, so the section can be labelled. */
+  id?: string;
+}
+
+const { items, title = 'Common questions', id = 'faq-title' } = Astro.props;
+---
+
+<section class="faq" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <div class="faq__list">
+    {
+      items.map((item) => (
+        <details>
+          <summary>
+            <span>{item.q}</span>
+            <svg class="faq__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 10h12" />
+              <path class="faq__v" d="M10 4v12" />
+            </svg>
+          </summary>
+          <p set:html={item.a} />
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(64px, 8vw, 120px) var(--gutter);
+  }
+
+  h2 {
+    grid-column: 1 / span 4;
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-variation-settings: 'opsz' 96, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .faq__list {
+    grid-column: 6 / -1;
+    border-top: 1px solid var(--color-surface);
+  }
+
+  details {
+    border-bottom: 1px solid var(--color-surface);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+    line-height: 1.25;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover span {
+    color: var(--color-action);
+  }
+
+  .faq__icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    stroke: var(--color-action);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .faq__v {
+    transform-origin: center;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  details[open] .faq__v {
+    transform: rotate(90deg) scaleX(0);
+  }
+
+  details p {
+    margin: 0 0 26px;
+    max-width: 62ch;
+  }
+
+  details p :global(a) {
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .faq {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    h2,
+    .faq__list {
+      grid-column: 1;
+    }
+  }
+</style>
