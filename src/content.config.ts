@@ -33,4 +33,19 @@ const services = defineCollection({
     }),
 });
 
-export const collections = { testimonials, services };
+/** The people on the team, shown on /about in `order`. */
+const team = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/team' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      role: z.string(),
+      photo: image(),
+      photoAlt: z.string(),
+      photoFocus: z.string().optional(),
+      bio: z.string(),
+      order: z.number(),
+    }),
+});
+
+export const collections = { testimonials, services, team };

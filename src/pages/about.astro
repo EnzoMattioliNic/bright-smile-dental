@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SmileStroke from '../components/SmileStroke.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import FinalCta from '../components/FinalCta.astro';
+import business from '../data/business';
+import { yearsInPractice } from '../lib/hours';
+
+const years = yearsInPractice(business.foundingYear);
+
+// A real sequence, so years mark each step.
+const timeline = [
+  { year: '2011', text: 'Dr. Marcus Reyes opens Bright Smile with two chairs, one hygienist, and a rule: no visit gets rushed.' },
+  { year: '2014', text: 'The Hartwells become our first three-generation family. Grandpa still books the 7:30 a.m. slot.' },
+  { year: '2017', text: 'Dr. Aisha Bennett joins and brings implants and whitening in-house, so patients no longer need a referral.' },
+  { year: '2020', text: 'We move into a bigger, brighter office in South Austin with six treatment rooms and a play corner.' },
+  { year: '2023', text: 'Early mornings and a fully bilingual front desk make visits easier for working parents and Spanish-speaking families.' },
+];
+
+const principles = [
+  {
+    title: 'Time to talk',
+    text: 'Checkups are booked for a full hour, so there’s room for your questions, not just your teeth.',
+  },
+  {
+    title: 'Prices before treatment',
+    text: 'You get a written estimate, with your insurance applied, before we pick up a single tool.',
+  },
+  {
+    title: 'No pressure, ever',
+    text: 'We’ll tell you what can wait and what can’t. The decision, and the timing, are yours.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description={`Meet the team at Bright Smile Family Dental, caring for South Austin families since ${business.foundingYear}.`}
+>
+  <header class="about-intro">
+    <h1>
+      A neighborhood practice, on purpose.
+      <SmileStroke variant="headline" animate class="about-intro__smile" />
+    </h1>
+    <p>
+      For {years} years we’ve stayed small enough to know your name and how you take your coffee, and big enough to
+      handle almost everything your family needs without sending you across town.
+    </p>
+  </header>
+
+  <section class="story" aria-labelledby="story-title">
+    <h2 id="story-title">How we got here</h2>
+    <ol class="timeline">
+      {
+        timeline.map((step) => (
+          <li class="reveal">
+            <span class="timeline__year">{step.year}</span>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="principles" aria-labelledby="principles-title">
+    <h2 id="principles-title">How we work</h2>
+    <dl>
+      {
+        principles.map((p) => (
+          <div class="reveal">
+            <dt>{p.title}</dt>
+            <dd>{p.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="people" aria-labelledby="team-title">
+    <h2 id="team-title">The people you’ll see</h2>
+    <TeamGrid />
+  </section>
+
+  <FinalCta title="Come meet us." text="New patients are always welcome. Book online or call, and we’ll take it from there." />
+</BaseLayout>
+
+<style>
+  .about-intro,
+  .story,
+  .principles,
+  .people {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .about-intro {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    padding-top: clamp(32px, 5vw, 72px);
+    padding-bottom: clamp(72px, 9vw, 140px);
+  }
+
+  h1 {
+    grid-column: 1 / span 9;
+    position: relative;
+    margin: 0 0 56px;
+    font-size: clamp(3rem, 8vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  h1 :global(.about-intro__smile) {
+    position: absolute;
+    left: 0.1em;
+    bottom: -0.5em;
+    width: min(5.6em, 80%);
+    height: 0.7em;
+  }
+
+  .about-intro p {
+    grid-column: 7 / -1;
+    margin: 0;
+    font-size: var(--text-lead);
+    max-width: 42ch;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-variation-settings: 'opsz' 96, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    padding-bottom: clamp(72px, 9vw, 140px);
+  }
+
+  .story h2 {
+    grid-column: 1 / span 4;
+  }
+
+  .timeline {
+    grid-column: 6 / -1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid var(--color-soft);
+  }
+
+  .timeline li {
+    position: relative;
+    padding: 0 0 40px 32px;
+  }
+
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0.55em;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .timeline__year {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+    line-height: 1;
+    color: var(--color-action);
+    font-variant-numeric: lining-nums;
+    margin-bottom: 8px;
+  }
+
+  .timeline p {
+    margin: 0;
+    max-width: 52ch;
+  }
+
+  .principles {
+    max-width: none;
+    background: var(--color-action-deep);
+    color: var(--color-bg);
+    padding-top: clamp(64px, 8vw, 120px);
+    padding-bottom: clamp(64px, 8vw, 120px);
+  }
+
+  .principles > * {
+    max-width: calc(var(--max-width) - 2 * var(--gutter));
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .principles dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+    margin-bottom: 0;
+  }
+
+  .principles dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .principles dd {
+    margin: 0;
+    color: var(--color-soft);
+    max-width: 34ch;
+  }
+
+  .people {
+    padding-top: clamp(80px, 10vw, 160px);
+    padding-bottom: clamp(80px, 10vw, 160px);
+  }
+
+  .people h2 {
+    margin-bottom: clamp(40px, 5vw, 72px);
+  }
+
+  @media (max-width: 860px) {
+    .about-intro,
+    .story {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    h1,
+    .about-intro p,
+    .story h2,
+    .timeline {
+      grid-column: 1;
+    }
+
+    .principles dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

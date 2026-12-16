@@ -1,0 +1,107 @@
+---
+/** The team, in an uneven, editorial layout: photo shapes and sizes vary from person to person. */
+import { getCollection } from 'astro:content';
+import PebblePhoto from './PebblePhoto.astro';
+
+const people = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const shapes = ['a', 'b', 'c'] as const;
+---
+
+<ul class="team">
+  {
+    people.map((person, i) => (
+      <li class="member reveal">
+        <PebblePhoto
+          src={person.data.photo}
+          alt={person.data.photoAlt}
+          shape={shapes[i % shapes.length]}
+          ratio={i % 2 === 0 ? '4 / 5' : '1'}
+          ring={i === 1}
+          sizes="(max-width: 860px) 70vw, 30vw"
+          widths={[320, 520, 760]}
+          focus={person.data.photoFocus}
+        />
+        <div class="member__text">
+          <h3>{person.data.name}</h3>
+          <p class="member__role">{person.data.role}</p>
+          <p>{person.data.bio}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .team {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: clamp(56px, 7vw, 110px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .member:nth-child(4n + 1) {
+    grid-column: 1 / span 5;
+  }
+
+  .member:nth-child(4n + 2) {
+    grid-column: 8 / span 4;
+    margin-top: clamp(60px, 10vw, 160px);
+  }
+
+  .member:nth-child(4n + 3) {
+    grid-column: 2 / span 4;
+  }
+
+  .member:nth-child(4n + 4) {
+    grid-column: 7 / span 5;
+    margin-top: clamp(40px, 6vw, 100px);
+  }
+
+  .member :global(.pebble-photo) {
+    color: var(--color-accent);
+  }
+
+  .member__text {
+    margin-top: 22px;
+    max-width: 40ch;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-variation-settings: 'opsz' 72, 'SOFT' 100, 'WONK' 0;
+  }
+
+  .member__role {
+    margin: 4px 0 12px;
+    font-weight: 600;
+    color: var(--color-action);
+  }
+
+  .member__text p:last-child {
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .team {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .member:nth-child(n) {
+      grid-column: 1;
+      margin-top: 0;
+    }
+
+    .member:nth-child(even) :global(.pebble-photo__frame) {
+      width: 72%;
+      margin-left: auto;
+    }
+
+    .member:nth-child(odd) :global(.pebble-photo__frame) {
+      width: 82%;
+    }
+  }
+</style>
