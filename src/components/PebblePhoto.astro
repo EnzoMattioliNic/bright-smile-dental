@@ -1,0 +1,121 @@
+---
+/**
+ * A photo clipped to an organic "river pebble" shape (shapes are defined once
+ * in PebbleShapes.astro). Optional hand-drawn ring and gentle parallax.
+ */
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  shape: 'a' | 'b' | 'c';
+  /** CSS aspect-ratio of the frame, e.g. '5 / 6'. */
+  ratio?: string;
+  /** Draw the hand-drawn ring around the photo. */
+  ring?: boolean;
+  /** Parallax strength (e.g. 0.06, negative moves the other way). Omit for none. */
+  parallax?: number;
+  sizes: string;
+  widths?: number[];
+  /** Above-the-fold image: load eagerly with high priority. */
+  priority?: boolean;
+  /** CSS object-position for the crop, e.g. '50% 30%'. */
+  focus?: string;
+  caption?: string;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  shape,
+  ratio = '1',
+  ring = false,
+  parallax,
+  sizes,
+  widths = [400, 700, 1000, 1400],
+  priority = false,
+  focus = '50% 50%',
+  caption,
+  class: className = '',
+} = Astro.props;
+---
+
+<figure class:list={['pebble-photo', className]}>
+  <div class="pebble-photo__frame">
+    <div
+      class="pebble-photo__clip"
+      style={`clip-path: url(#pebble-${shape}); aspect-ratio: ${ratio};`}
+      data-parallax={parallax}
+    >
+      <Picture
+        src={src}
+        alt={alt}
+        formats={['avif', 'webp']}
+        widths={widths}
+        sizes={sizes}
+        quality={72}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        style={`object-position: ${focus};`}
+      />
+    </div>
+    {
+      ring && (
+        <svg class="pebble-photo__ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <path d="M50 4C76 3 96 22 96 49C97 77 76 96 49 96C23 97 4 78 4 51C3 26 21 6 47 4C53 3.6 58 4.5 62 6" />
+        </svg>
+      )
+    }
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .pebble-photo {
+    margin: 0;
+  }
+
+  .pebble-photo__frame {
+    position: relative;
+  }
+
+  .pebble-photo__clip {
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+
+  .pebble-photo__clip :global(img) {
+    display: block;
+    width: 100%;
+    height: 112%;
+    margin-top: -6%;
+    object-fit: cover;
+    will-change: transform;
+  }
+
+  .pebble-photo__ring {
+    position: absolute;
+    inset: -9%;
+    width: 118%;
+    height: 118%;
+    max-width: none;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .pebble-photo__ring path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  figcaption {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-top: 14px;
+  }
+</style>

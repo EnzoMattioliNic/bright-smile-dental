@@ -139,7 +139,24 @@ p {
   clip-path: inset(0 0 0 0);
 }
 
+/* Scroll reveal: hidden only when JavaScript runs (class set in <head>), so content never disappears without JS */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s var(--ease-out);
+}
+
+.js .reveal.on {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {

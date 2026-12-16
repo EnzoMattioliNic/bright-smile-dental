@@ -1,0 +1,233 @@
+---
+import business from '../data/business';
+import { bookHref } from '../data/navigation';
+import SmileStroke from './SmileStroke.astro';
+import PebblePhoto from './PebblePhoto.astro';
+import heroFamily from '../assets/photos/hero-family.jpg';
+import girlMother from '../assets/photos/girl-mother.jpg';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title" class="hero__title" aria-label={business.tagline}>
+    <span class="line"><span>Smiles that</span></span>
+    <span class="line"><span>run in</span></span>
+    <span class="line"><span>the family.</span></span>
+    <SmileStroke variant="headline" animate class="hero__smile" />
+  </h1>
+
+  <PebblePhoto
+    class="hero__main"
+    src={heroFamily}
+    alt="A family of five laughing together in a field of orange wildflowers"
+    shape="a"
+    ratio="5 / 6"
+    parallax={0.06}
+    sizes="(max-width: 860px) 86vw, 48vw"
+    widths={[480, 720, 960, 1280]}
+    focus="50% 45%"
+    priority
+    caption="The Hartwell family, patients since 2014"
+  />
+
+  <PebblePhoto
+    class="hero__kid reveal"
+    src={girlMother}
+    alt="A young girl grinning up at her mother"
+    shape="b"
+    ring
+    parallax={-0.05}
+    sizes="(max-width: 860px) 34vw, 17vw"
+    widths={[200, 320, 480]}
+    focus="45% 35%"
+  />
+
+  <div class="hero__copy">
+    <p>
+      Unhurried checkups, gentle cleanings, and a team that remembers your kids’ names. South Austin’s family dentist
+      since {business.foundingYear}.
+    </p>
+    <div class="hero__actions">
+      <a class="btn" href={bookHref}>
+        Book an appointment
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <rect x="3" y="4.5" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"></rect>
+          <path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+        </svg>
+      </a>
+      <span class="hero__call">or call <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 56px) var(--gutter) clamp(80px, 10vw, 160px);
+  }
+
+  .hero__title {
+    grid-column: 1 / span 11;
+    grid-row: 1;
+    position: relative;
+    z-index: 3;
+    margin: 0;
+    font-size: clamp(3.4rem, 11.6vw, 12.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.09em;
+    margin-bottom: -0.09em;
+  }
+
+  .line > span {
+    display: block;
+    animation: rise 1s var(--ease-out) both;
+  }
+
+  .line:nth-child(2) {
+    padding-left: 1.15em;
+  }
+
+  .line:nth-child(2) > span {
+    animation-delay: 0.12s;
+  }
+
+  .line:nth-child(3) > span {
+    animation-delay: 0.24s;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  .hero__title :global(.hero__smile) {
+    position: absolute;
+    left: 0.1em;
+    bottom: -0.42em;
+    width: 6.6em;
+    height: 0.88em;
+  }
+
+  .hero :global(.hero__main) {
+    grid-column: 6 / -1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-top: clamp(40px, 7vw, 110px);
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero :global(.hero__main figcaption) {
+    margin: 14px 6% 0 0;
+    text-align: right;
+    color: var(--color-action-deep);
+  }
+
+  .hero :global(.hero__kid) {
+    position: absolute;
+    z-index: 4;
+    width: clamp(150px, 17vw, 250px);
+    left: 52%;
+    bottom: clamp(20px, 5vw, 90px);
+    color: var(--color-text);
+  }
+
+  .hero__copy {
+    grid-column: 1 / span 5;
+    grid-row: 2;
+    position: relative;
+    z-index: 3;
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+
+  .hero__copy p {
+    font-size: var(--text-lead);
+    max-width: 34ch;
+    margin: 0 0 28px;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+  }
+
+  .hero__call {
+    font-weight: 500;
+  }
+
+  .hero__call a {
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 60px;
+    }
+
+    .hero__title {
+      grid-column: 1;
+      font-size: clamp(3.1rem, 15vw, 5.5rem);
+    }
+
+    .hero__title :global(.hero__smile) {
+      width: 4.6em;
+      bottom: -0.55em;
+      left: 0.3em;
+    }
+
+    .hero :global(.hero__main) {
+      grid-column: 1;
+      grid-row: 2;
+      margin: 44px 0 0 14%;
+    }
+
+    .hero :global(.hero__main figcaption) {
+      margin: 14px 0 0;
+      padding-left: 34%;
+      font-size: 0.85rem;
+    }
+
+    .hero :global(.hero__kid) {
+      position: relative;
+      left: 0;
+      bottom: -28px;
+      width: 34%;
+      grid-column: 1;
+      grid-row: 2;
+      align-self: end;
+      justify-self: start;
+    }
+
+    .hero__copy {
+      grid-column: 1;
+      grid-row: 3;
+      margin-top: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line > span {
+      animation: none;
+    }
+  }
+</style>
