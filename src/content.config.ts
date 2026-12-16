@@ -48,4 +48,23 @@ const team = defineCollection({
     }),
 });
 
-export const collections = { testimonials, services, team };
+/** Blog posts. The file name becomes the URL: /blog/<file-name>. */
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      author: z.string(),
+      cover: image(),
+      coverAlt: z.string(),
+      coverFocus: z.string().optional(),
+      tags: z.array(z.string()),
+      /** Slug of a related service page, e.g. "teeth-whitening". */
+      relatedService: z.string().optional(),
+    }),
+});
+
+export const collections = { testimonials, services, team, blog };

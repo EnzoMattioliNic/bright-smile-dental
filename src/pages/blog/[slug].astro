@@ -1,0 +1,165 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PebblePhoto from '../../components/PebblePhoto.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { formatDate, readingMinutes } from '../../lib/dates';
+import { bookHref } from '../../data/navigation';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const minutes = readingMinutes(post.body ?? '');
+const service = data.relatedService ? await getEntry('services', data.relatedService) : undefined;
+const bookUrl = service ? `${bookHref}?service=${service.id}` : bookHref;
+---
+
+<BaseLayout title={data.title} description={data.description} image={data.cover.src}>
+  <article class="post">
+    <header class="post__header">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog">Blog</a></nav>
+      <h1>{data.title}</h1>
+      <p class="post__meta">
+        By {data.author}
+        <span aria-hidden="true">/</span>
+        <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+        <span aria-hidden="true">/</span>
+        {minutes} min read
+      </p>
+    </header>
+
+    <PebblePhoto
+      class="post__cover"
+      src={data.cover}
+      alt={data.coverAlt}
+      shape="a"
+      ratio="16 / 9"
+      sizes="(max-width: 860px) 94vw, 1000px"
+      widths={[480, 800, 1200, 1600]}
+      focus={data.coverFocus}
+      priority
+    />
+
+    <div class="post__body">
+      <Content />
+    </div>
+
+    {
+      service && (
+        <aside class="related" aria-label="Related service">
+          <p>
+            Want to talk it through in person? Read more about
+            <a href={`/services/${service.id}`}>{service.data.title.toLowerCase()} at Bright Smile</a>, or book a
+            visit and bring your questions.
+          </p>
+        </aside>
+      )
+    }
+  </article>
+
+  <FinalCta
+    title="Questions about your own smile?"
+    text="Every mouth is different. Book a visit and we’ll give you answers that fit yours."
+    bookUrl={bookUrl}
+  />
+</BaseLayout>
+
+<style>
+  .post {
+    padding: clamp(32px, 5vw, 72px) var(--gutter) clamp(64px, 8vw, 120px);
+  }
+
+  .post__header,
+  .post__body,
+  .related {
+    max-width: 68ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .crumbs a {
+    font-weight: 600;
+    font-size: var(--text-small);
+  }
+
+  .crumbs a::before {
+    content: '← ';
+  }
+
+  h1 {
+    margin: 18px 0 20px;
+    font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--color-action-deep);
+    font-weight: 500;
+  }
+
+  .post__meta span {
+    color: var(--color-soft);
+  }
+
+  .post :global(.post__cover) {
+    max-width: 1000px;
+    margin: clamp(32px, 5vw, 64px) auto;
+  }
+
+  .post__body {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .post__body :global(h2) {
+    margin: 2em 0 0.5em;
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    line-height: 1.15;
+    font-variation-settings: 'opsz' 72, 'SOFT' 100, 'WONK' 0;
+  }
+
+  .post__body :global(p),
+  .post__body :global(ul),
+  .post__body :global(ol) {
+    margin: 0 0 1.2em;
+  }
+
+  .post__body :global(li) {
+    margin-bottom: 0.5em;
+  }
+
+  .post__body :global(li::marker) {
+    color: var(--color-action);
+    font-weight: 600;
+  }
+
+  .post__body :global(strong) {
+    font-weight: 650;
+    color: var(--color-action-deep);
+  }
+
+  .related {
+    margin-top: 48px;
+    padding: 28px 0 0;
+    border-top: 2px solid var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+
+  .related p {
+    margin: 0;
+  }
+</style>

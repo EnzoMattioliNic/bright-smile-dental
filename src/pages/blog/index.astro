@@ -1,0 +1,271 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PebblePhoto from '../../components/PebblePhoto.astro';
+import SmileStroke from '../../components/SmileStroke.astro';
+import { formatDate } from '../../lib/dates';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const [latest, ...older] = posts;
+---
+
+<BaseLayout
+  title="Blog"
+  description="Plain-language answers to the questions South Austin families ask us most, from kids’ checkups to whitening and implants."
+>
+  <header class="blog-intro">
+    <h1>Good to know.</h1>
+    <p>Straight answers to the questions we hear most in the chair, written by our dentists and hygienists.</p>
+  </header>
+
+  {
+    latest && (
+      <article class="featured">
+        <PebblePhoto
+          class="featured__photo"
+          src={latest.data.cover}
+          alt={latest.data.coverAlt}
+          shape="c"
+          ratio="5 / 4"
+          sizes="(max-width: 860px) 90vw, 50vw"
+          widths={[480, 760, 1100]}
+          focus={latest.data.coverFocus}
+          priority
+        />
+        <div class="featured__text">
+          <p class="meta">
+            <time datetime={latest.data.pubDate.toISOString()}>{formatDate(latest.data.pubDate)}</time>
+          </p>
+          <h2>
+            <a href={`/blog/${latest.id}`}>
+              {latest.data.title}
+              <SmileStroke variant="underline" class="featured__smile" />
+            </a>
+          </h2>
+          <p>{latest.data.description}</p>
+          <p class="byline">By {latest.data.author}</p>
+        </div>
+      </article>
+    )
+  }
+
+  {
+    older.length > 0 && (
+      <section class="older" aria-labelledby="older-title">
+        <h2 id="older-title" class="sr-only">More articles</h2>
+        <ul>
+          {older.map((post) => (
+            <li class="reveal">
+              <a class="post-row" href={`/blog/${post.id}`}>
+                <Picture
+                  src={post.data.cover}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  widths={[160, 320]}
+                  sizes="160px"
+                  class="post-row__thumb"
+                  style={`object-position: ${post.data.coverFocus ?? '50% 50%'};`}
+                />
+                <span class="post-row__text">
+                  <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                  <span class="post-row__title">{post.data.title}</span>
+                  <span class="post-row__desc">{post.data.description}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .blog-intro,
+  .featured,
+  .older {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .blog-intro {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    align-items: end;
+    padding-top: clamp(32px, 5vw, 72px);
+    padding-bottom: clamp(48px, 6vw, 96px);
+  }
+
+  h1 {
+    grid-column: 1 / span 7;
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 8.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .blog-intro p {
+    grid-column: 8 / -1;
+    margin: 0;
+    font-size: var(--text-lead);
+    max-width: 36ch;
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    align-items: center;
+    padding-bottom: clamp(64px, 8vw, 120px);
+  }
+
+  .featured :global(.featured__photo) {
+    grid-column: 1 / span 6;
+  }
+
+  .featured__text {
+    grid-column: 8 / -1;
+  }
+
+  .featured h2 {
+    font-size: clamp(2rem, 3.8vw, 3.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 8px 0 20px;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .featured h2 a {
+    position: relative;
+    text-decoration: none;
+  }
+
+  .featured h2 a :global(.featured__smile) {
+    position: absolute;
+    left: 0;
+    bottom: -0.15em;
+    width: 60%;
+    height: 0.2em;
+  }
+
+  .featured h2 a :global(.featured__smile path) {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.5s ease;
+  }
+
+  .featured h2 a:hover :global(.featured__smile path),
+  .featured h2 a:focus-visible :global(.featured__smile path) {
+    stroke-dashoffset: 0;
+  }
+
+  .featured__text p {
+    max-width: 46ch;
+  }
+
+  .meta,
+  time {
+    font-size: var(--text-small);
+    color: var(--color-action);
+    font-weight: 600;
+  }
+
+  .byline {
+    font-weight: 500;
+  }
+
+  .older {
+    padding-bottom: clamp(80px, 10vw, 160px);
+  }
+
+  .older ul {
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+    max-width: 920px;
+    border-top: 1px solid var(--color-surface);
+  }
+
+  .older li {
+    border-bottom: 1px solid var(--color-surface);
+  }
+
+  .post-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 28px 0;
+    text-decoration: none;
+  }
+
+  .post-row :global(.post-row__thumb) {
+    width: 160px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%;
+  }
+
+  .post-row__text {
+    display: grid;
+    gap: 6px;
+  }
+
+  .post-row__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+    line-height: 1.1;
+    transition: color 0.3s ease;
+  }
+
+  .post-row:hover .post-row__title,
+  .post-row:focus-visible .post-row__title {
+    color: var(--color-action);
+  }
+
+  .post-row__desc {
+    max-width: 60ch;
+  }
+
+  @media (max-width: 860px) {
+    .blog-intro,
+    .featured {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    h1,
+    .blog-intro p,
+    .featured :global(.featured__photo),
+    .featured__text {
+      grid-column: 1;
+    }
+
+    .blog-intro p {
+      margin-top: 24px;
+    }
+
+    .featured__text {
+      margin-top: 28px;
+    }
+
+    .post-row {
+      grid-template-columns: 96px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .post-row :global(.post-row__thumb) {
+      width: 96px;
+      height: 80px;
+    }
+
+    .post-row__desc {
+      display: none;
+    }
+  }
+</style>
