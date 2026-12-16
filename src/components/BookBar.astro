@@ -1,0 +1,62 @@
+---
+/** Phones only: a bar pinned to the bottom of the screen with Book and Call. */
+import business from '../data/business';
+import { bookHref } from '../data/navigation';
+---
+
+<div class="book-bar">
+  <a class="btn book-bar__book" href={bookHref}>Book an appointment</a>
+  <a class="book-bar__call" href={`tel:${business.phoneE164}`} aria-label={`Call ${business.phoneDisplay}`}>
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"></path>
+    </svg>
+  </a>
+</div>
+
+<style>
+  .book-bar {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .book-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 30;
+      display: flex;
+      gap: 10px;
+    }
+
+    .book-bar__book {
+      flex: 1;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgb(11 74 68 / 0.25);
+    }
+
+    .book-bar__call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      border-radius: var(--radius-pill);
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-action);
+      color: var(--color-action);
+    }
+
+    :global(body) {
+      padding-bottom: 84px;
+    }
+
+    :global(body.menu-open) .book-bar {
+      display: none;
+    }
+  }
+</style>

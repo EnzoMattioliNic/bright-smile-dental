@@ -1,0 +1,185 @@
+---
+import business from '../data/business';
+import { yearsInPractice } from '../lib/hours';
+import SmileStroke from './SmileStroke.astro';
+import PebblePhoto from './PebblePhoto.astro';
+import dentistBoy from '../assets/photos/dentist-boy.jpg';
+import grandpaGrandson from '../assets/photos/grandpa-grandson.jpg';
+
+const years = yearsInPractice(business.foundingYear);
+---
+
+<section class="trust" aria-labelledby="trust-title">
+  <h2 id="trust-title" class="sr-only">Why Austin families choose us</h2>
+
+  <PebblePhoto
+    class="trust__doc reveal"
+    src={dentistBoy}
+    alt="A dentist gently examining a smiling boy’s teeth"
+    shape="c"
+    ratio="4 / 5"
+    parallax={0.05}
+    sizes="(max-width: 860px) 78vw, 30vw"
+    widths={[360, 560, 800]}
+    focus="18% 50%"
+    caption="Dr. Marcus Reyes with Theo, age 8"
+  />
+
+  <div class="trust__text">
+    <p class="trust__big reveal">
+      For <span class="num" data-count={years}><span data-count-value>{years}</span><SmileStroke variant="underline" /></span>{" "}
+      years, South Austin families have trusted us with <span class="num" data-count={business.smilesCount} data-suffix="+"><span data-count-value>{business.smilesCount.toLocaleString('en-US')}+</span><SmileStroke variant="underline" /></span>{" "}
+      smiles, from a first tooth at 18 months to a new crown at 80.
+    </p>
+
+    <ul class="facts reveal">
+      <li><strong>Same-week visits</strong><span>Including early mornings for school days.</span></li>
+      <li><strong>Most PPO plans accepted</strong><span>We file the claims for you.</span></li>
+      <li><strong>Hablamos español</strong><span>At the front desk and in the chair.</span></li>
+    </ul>
+  </div>
+
+  <PebblePhoto
+    class="trust__gen reveal"
+    src={grandpaGrandson}
+    alt="A grandfather and his grandson smiling together on a couch"
+    shape="b"
+    ratio="1"
+    ring
+    parallax={-0.04}
+    sizes="(max-width: 860px) 48vw, 220px"
+    widths={[240, 440]}
+    focus="45% 40%"
+  />
+</section>
+
+<style>
+  .trust {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    background: var(--color-action-deep);
+    color: var(--color-bg);
+    padding: 0 max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter))) clamp(72px, 9vw, 140px);
+  }
+
+  .trust :global(.trust__doc) {
+    grid-column: 1 / span 4;
+    grid-row: 1 / span 2;
+    margin-top: clamp(-120px, -9vw, -60px);
+    position: relative;
+    z-index: 2;
+  }
+
+  .trust :global(.trust__doc figcaption) {
+    color: var(--color-soft);
+  }
+
+  .trust__text {
+    grid-column: 6 / -1;
+    padding-top: clamp(56px, 7vw, 110px);
+  }
+
+  .trust__big {
+    font-family: var(--font-display);
+    font-weight: 350;
+    font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0;
+    font-variation-settings: 'opsz' 96, 'SOFT' 100, 'WONK' 0;
+  }
+
+  .num {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .num :global(.smile) {
+    position: absolute;
+    left: -4%;
+    bottom: -0.16em;
+    width: 108%;
+    height: 0.2em;
+  }
+
+  .num :global(.smile path) {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1s 0.5s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+
+  :global(html:not(.js)) .num :global(.smile path),
+  .num:global(.on) :global(.smile path) {
+    stroke-dashoffset: 0;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 48px;
+    margin: 56px 0 0;
+    padding: 28px 0 0;
+    border-top: 1px solid rgb(169 220 211 / 0.35);
+    list-style: none;
+  }
+
+  .facts li {
+    max-width: 22ch;
+  }
+
+  .facts strong {
+    display: block;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .facts span {
+    color: var(--color-soft);
+    font-size: 0.98rem;
+  }
+
+  .trust :global(.trust__gen) {
+    grid-column: 10 / span 3;
+    grid-row: 2;
+    justify-self: end;
+    width: min(100%, 220px);
+    margin-top: 48px;
+    color: var(--color-soft);
+  }
+
+  @media (max-width: 860px) {
+    .trust {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .trust :global(.trust__doc) {
+      grid-column: 1;
+      grid-row: auto;
+      width: 78%;
+      margin-top: -56px;
+    }
+
+    .trust__text {
+      grid-column: 1;
+      padding-top: 44px;
+    }
+
+    .trust :global(.trust__gen) {
+      grid-column: 1;
+      grid-row: auto;
+      width: 48%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .num :global(.smile path) {
+      transition: none;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

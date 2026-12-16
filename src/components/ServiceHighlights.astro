@@ -1,0 +1,153 @@
+---
+import SmileStroke from './SmileStroke.astro';
+
+// Stage 5 replaces this list with the `services` content collection.
+const services = [
+  {
+    title: 'Teeth cleaning',
+    href: '/services/teeth-cleaning',
+    summary: 'A gentle, thorough cleaning and checkup every six months. We go at your pace and explain what we see.',
+  },
+  {
+    title: 'Teeth whitening',
+    href: '/services/teeth-whitening',
+    summary: 'In-office or take-home whitening that brightens several shades without the sensitivity you’ve heard about.',
+  },
+  {
+    title: 'Dental implants',
+    href: '/services/dental-implants',
+    summary: 'A permanent replacement for a missing tooth that looks, feels, and chews like the real thing.',
+  },
+];
+---
+
+<section class="services" aria-labelledby="services-title">
+  <div class="services__intro reveal">
+    <h2 id="services-title">Everything your family needs, under one roof.</h2>
+    <p>From a toddler’s first visit to a grandparent’s implant, we handle it here, with the same unhurried care.</p>
+    <a class="smile-link" href="/services">See all services</a>
+  </div>
+
+  <ul class="services__list">
+    {
+      services.map((service) => (
+        <li class="reveal">
+          <a class="service" href={service.href}>
+            <span class="service__title">
+              {service.title}
+              <SmileStroke variant="underline" class="service__smile" />
+            </span>
+            <span class="service__summary">{service.summary}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .services {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(80px, 10vw, 160px) var(--gutter);
+  }
+
+  .services__intro {
+    grid-column: 1 / span 4;
+    align-self: start;
+    position: sticky;
+    top: 32px;
+  }
+
+  .services__intro h2 {
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-variation-settings: 'opsz' 96, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .services__intro p {
+    max-width: 34ch;
+    margin-bottom: 20px;
+  }
+
+  .services__intro .smile-link {
+    font-weight: 600;
+  }
+
+  .services__list {
+    grid-column: 6 / -1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .services__list li + li {
+    border-top: 1px solid var(--color-surface);
+  }
+
+  .service {
+    display: grid;
+    gap: 10px;
+    padding: clamp(24px, 3vw, 40px) 0;
+    text-decoration: none;
+  }
+
+  .service__title {
+    position: relative;
+    justify-self: start;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4.6vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    transition: transform 0.35s var(--ease-out), color 0.35s ease;
+  }
+
+  .service__title :global(.service__smile) {
+    position: absolute;
+    left: 0;
+    bottom: -0.18em;
+    width: 100%;
+    height: 0.22em;
+  }
+
+  .service__title :global(.service__smile path) {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.5s ease;
+  }
+
+  .service:hover .service__title,
+  .service:focus-visible .service__title {
+    transform: translateX(12px);
+    color: var(--color-action);
+  }
+
+  .service:hover :global(.service__smile path),
+  .service:focus-visible :global(.service__smile path) {
+    stroke-dashoffset: 0;
+  }
+
+  .service__summary {
+    max-width: 52ch;
+    color: var(--color-text);
+  }
+
+  @media (max-width: 860px) {
+    .services {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .services__intro {
+      grid-column: 1;
+      position: static;
+      margin-bottom: 24px;
+    }
+
+    .services__list {
+      grid-column: 1;
+    }
+  }
+</style>

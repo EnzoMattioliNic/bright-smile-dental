@@ -1,0 +1,88 @@
+---
+import business from '../data/business';
+import { bookHref } from '../data/navigation';
+import { formatHours } from '../lib/hours';
+import SmileStroke from './SmileStroke.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'New patients welcome. Nervous ones especially.',
+  text = 'Tell us what works for your family and we’ll find a time, usually within the same week.',
+} = Astro.props;
+
+const hours = formatHours(business.hours);
+---
+
+<section class="final-cta" aria-labelledby="final-cta-title">
+  <div class="final-cta__inner reveal">
+    <h2 id="final-cta-title">{title}</h2>
+    <SmileStroke variant="headline" class="final-cta__smile" />
+    <p>{text}</p>
+    <div class="final-cta__actions">
+      <a class="btn" href={bookHref}>Book an appointment</a>
+      <a class="final-cta__call" href={`tel:${business.phoneE164}`}>or call {business.phoneDisplay}</a>
+    </div>
+    <p class="final-cta__hours">
+      {hours.map((h) => <span>{h.label}, {h.time}</span>)}
+    </p>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    padding: clamp(72px, 9vw, 140px) var(--gutter);
+    background: var(--color-surface);
+  }
+
+  .final-cta__inner {
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: clamp(2.4rem, 6vw, 5.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin: 0;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .final-cta__inner :global(.final-cta__smile) {
+    width: min(420px, 70%);
+    height: 56px;
+    margin: 4px auto 20px;
+  }
+
+  p {
+    font-size: var(--text-lead);
+    max-width: 46ch;
+    margin: 0 auto 28px;
+  }
+
+  .final-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px 22px;
+  }
+
+  .final-cta__call {
+    font-weight: 600;
+  }
+
+  .final-cta__hours {
+    margin-top: 28px;
+    margin-bottom: 0;
+    font-size: var(--text-small);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 24px;
+  }
+</style>

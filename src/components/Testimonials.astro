@@ -1,0 +1,143 @@
+---
+import { getCollection } from 'astro:content';
+
+const reviews = (await getCollection('testimonials')).map((e) => e.data).sort((a, b) => a.order - b.order);
+const [featured, ...others] = reviews;
+const hasFictional = reviews.some((r) => r.fictional);
+---
+
+<section class="reviews" aria-labelledby="reviews-title">
+  <h2 id="reviews-title" class="reviews__title reveal">What families tell us</h2>
+
+  {
+    featured && (
+      <figure class="review review--featured reveal">
+        <blockquote>
+          <p>“{featured.quote}”</p>
+        </blockquote>
+        <figcaption>
+          <strong>{featured.name}</strong>
+          <span>{featured.detail}</span>
+        </figcaption>
+      </figure>
+    )
+  }
+
+  <div class="reviews__others">
+    {
+      others.map((review) => (
+        <figure class="review reveal">
+          <blockquote>
+            <p>“{review.quote}”</p>
+          </blockquote>
+          <figcaption>
+            <strong>{review.name}</strong>
+            <span>{review.detail}</span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+
+  {hasFictional && <p class="reviews__note">Sample reviews — written for this demo.</p>}
+</section>
+
+<style>
+  .reviews {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(40px, 6vw, 80px) var(--gutter) clamp(80px, 10vw, 160px);
+  }
+
+  .reviews__title {
+    grid-column: 1 / -1;
+    font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-action);
+    margin-bottom: 24px;
+  }
+
+  .review {
+    margin: 0;
+  }
+
+  .review blockquote {
+    margin: 0;
+  }
+
+  .review p {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+    line-height: 1.35;
+    font-variation-settings: 'opsz' 48, 'SOFT' 100, 'WONK' 0;
+  }
+
+  .review--featured {
+    grid-column: 1 / span 9;
+  }
+
+  .review--featured p {
+    font-size: clamp(1.9rem, 3.8vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-indent: -0.4em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .review figcaption strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  .review figcaption span {
+    color: var(--color-action-deep);
+    font-size: var(--text-small);
+  }
+
+  .reviews__others {
+    grid-column: 4 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: clamp(48px, 6vw, 88px);
+  }
+
+  .reviews__others .review:nth-child(2) {
+    margin-top: clamp(0px, 5vw, 72px);
+  }
+
+  .reviews__note {
+    grid-column: 4 / -1;
+    margin: 40px 0 0;
+    font-size: var(--text-small);
+    color: var(--color-action-deep);
+    font-style: italic;
+  }
+
+  @media (max-width: 860px) {
+    .reviews {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .review--featured,
+    .reviews__others,
+    .reviews__note,
+    .reviews__title {
+      grid-column: 1;
+    }
+
+    .reviews__others {
+      grid-template-columns: 1fr;
+    }
+
+    .reviews__others .review:nth-child(2) {
+      margin-top: 0;
+    }
+  }
+</style>
