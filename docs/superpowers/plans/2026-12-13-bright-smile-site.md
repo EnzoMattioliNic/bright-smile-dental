@@ -86,7 +86,9 @@ src/content/testimonials/*.md
 src/assets/photos/*.jpg     fotos otimizadas pelo astro:assets
 src/assets/og/*.png         imagens de compartilhamento 1200×630
 src/pages/  index  services/index  services/[slug]  about  blog/index  blog/[slug]
+            insurance  first-visit  emergency
             contact  book  thanks  credits  404  robots.txt.ts
+src/data/insurance.ts  src/data/homeFaq.ts  src/components/EmergencyLine.astro
             api/contact.ts  api/book.ts
 tests/  hours.test.ts  seo.test.ts  validate.test.ts  email.test.ts  handler.test.ts  demo-flag.test.ts
 ```
@@ -330,6 +332,63 @@ tests/  hours.test.ts  seo.test.ts  validate.test.ts  email.test.ts  handler.tes
   - Links para o serviço relacionado e um CTA no fim.
 - [ ] **Passo 4: Verificar, commit, push e mensagem ao dono**, explicando como publicar um post novo.
 
+### Tarefa 7A: Páginas Insurance & payment e Your first visit (≈ 2 h)
+
+*(Acrescentada pelo dono em 2026-12-16.)*
+
+**Arquivos:**
+- Criar: `src/data/insurance.ts`, `src/pages/insurance.astro`, `src/pages/first-visit.astro`
+- Modificar: `src/components/Footer.astro` (links), `src/pages/services/index.astro` (links para as duas páginas)
+
+**Interfaces:**
+- Produz: em `src/data/insurance.ts`:
+  ```ts
+  export const acceptedPlans: string[];      // nomes de convênios PPO comuns nos EUA, em ordem alfabética
+  export const paymentMethods: string[];     // 'Visa, Mastercard, Amex, Discover', 'HSA and FSA cards', 'Apple Pay and Google Pay', 'CareCredit financing'
+  export const membershipPlan: { name: string; priceMonthly: number; priceYearly: number; includes: string[] };
+  ```
+  O `membershipPlan` tem `name: 'Bright Smile Membership'`, `priceMonthly: 29` e `priceYearly: 299`, e inclui 2 limpezas e exames por ano, raios X e 15% de desconto nos outros tratamentos.
+
+- [ ] **Passo 1: Escrever `insurance.ts`** com 8 a 10 convênios PPO e uma frase de rodapé: "Don't see your plan? Call us — we'll check your benefits for free." O plano de assinatura é para quem não tem convênio.
+- [ ] **Passo 2: Construir `/insurance`.**
+  - Título editorial e a lista de convênios em colunas tipográficas, sem logos e sem cards.
+  - Bloco "How billing works" com 3 passos reais, numerados.
+  - Formas de pagamento.
+  - O plano de assinatura destacado com o traço de sorriso sob o preço, que é o único destaque da página.
+  - CTA "Check my benefits" → `/contact`.
+- [ ] **Passo 3: Construir `/first-visit`.**
+  - Passos numerados (é uma sequência real): check-in e papelada online; conversa sem pressa; exame e raios X; limpeza; plano de tratamento sem pressão para decidir.
+  - Duração total ("about 60–75 minutes"), o que levar e uma seção "Nervous about the dentist?" com o que a clínica faz para ajudar.
+  - CTA para `/book`.
+- [ ] **Passo 4: Ligar as páginas.** Acrescentar as duas páginas ao rodapé e à `/services`. O menu principal continua com 4 itens.
+- [ ] **Passo 5: Verificar** as duas páginas em 1440 px e 375 px, sem rolagem horizontal.
+- [ ] **Passo 6: Commit, push e mensagem ao dono.**
+
+### Tarefa 7B: Página Emergency, linha de emergência no topo e FAQ na Home (≈ 1,5 h)
+
+*(Acrescentada pelo dono em 2026-12-16.)*
+
+**Arquivos:**
+- Criar: `src/pages/emergency.astro`, `src/components/EmergencyLine.astro`, `src/data/homeFaq.ts`
+- Modificar: `src/layouts/BaseLayout.astro` (EmergencyLine acima do Header), `src/pages/index.astro` (Faq antes do FinalCta), `src/components/Footer.astro`
+
+**Interfaces:**
+- Consome: `<Faq items />` (Tarefa 5) e `business.phoneE164`/`phoneDisplay`.
+- Produz: `homeFaq: { q: string; a: string }[]` em `src/data/homeFaq.ts`, com 5 a 6 perguntas: "Are you accepting new patients?", "Do you see kids?", "Do you take my insurance?" (com link para `/insurance`), "What if I'm nervous?" (com link para `/first-visit`), "Do you offer same-day emergency visits?" (com link para `/emergency`) e "Is there parking?".
+
+- [ ] **Passo 1: Construir o `EmergencyLine`.** É uma linha fina no topo da página, fundo spring-deep e texto limestone, com o texto "Dental emergency? Call (512) 555-0148 — same-day visits when you need them." O telefone é um link `tel:`. Não fica fixa nem fecha; é só uma linha.
+- [ ] **Passo 2: Construir `/emergency`.**
+  - Título direto e o botão de ligar grande no topo (o botão principal da página é ligar, não agendar).
+  - "What to do right now": dente quebrado, dente arrancado (guardar no leite e vir em até 1 hora), dor forte e inchaço, com cuidados enquanto o paciente vem para a clínica.
+  - "When to go to the ER instead", para inchaço que dificulta respirar ou engolir.
+  - O horário de atendimento vem de `formatHours`.
+- [ ] **Passo 3: Criar a FAQ da Home** com `homeFaq.ts` e o `Faq`, colocada antes do `FinalCta`.
+- [ ] **Passo 4: Verificar.**
+  - A linha de emergência aparece em todas as páginas, e o link "Skip to content" continua sendo o primeiro foco.
+  - A FAQ abre e fecha pelo teclado.
+  - Não há rolagem horizontal em 375 px.
+- [ ] **Passo 5: Commit, push e mensagem ao dono.**
+
 ### Tarefa 8: Lógica dos formulários com testes (≈ 2 h)
 
 **Arquivos:**
@@ -463,7 +522,7 @@ tests/  hours.test.ts  seo.test.ts  validate.test.ts  email.test.ts  handler.tes
 - Criar: `src/pages/credits.astro`, `README.md`
 - Modificar: o que as auditorias apontarem
 
-- [ ] **Passo 1: Rodar o Lighthouse (modo celular) na versão publicada** em `/`, `/services/teeth-whitening`, `/blog/<post>`, `/contact` e `/book`. Resultado esperado: ≥ 95 em Performance, Accessibility e Best Practices. Em SEO, só "Page is blocked from indexing" pode falhar.
+- [ ] **Passo 1: Rodar o Lighthouse (modo celular) na versão publicada** em `/`, `/services/teeth-whitening`, `/blog/<post>`, `/insurance`, `/emergency`, `/contact` e `/book`. Resultado esperado: ≥ 95 em Performance, Accessibility e Best Practices. Em SEO, só "Page is blocked from indexing" pode falhar.
 - [ ] **Passo 2: Corrigir o que estiver abaixo da meta.** Os suspeitos de sempre são o tamanho da imagem do hero, a fonte bloqueando a renderização, o CLS das fotos sem `width`/`height` e o contraste do texto pool sobre spring-deep.
 - [ ] **Passo 3: Testar só com o teclado.**
   - Navegar com Tab pelas 5 páginas: o foco fica sempre visível, o menu do celular funciona e os formulários podem ser preenchidos e enviados.

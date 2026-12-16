@@ -26,6 +26,8 @@ com algo visível funcionando no final.
 **Objetivos**
 - Páginas: Home, Services (visão geral + 3 serviços), About, Blog (listagem +
   3 posts), Contact, Book (pedido de horário) e 404 personalizada.
+- Acrescentadas pelo dono em 2026-12-16: Insurance & payment, Your first
+  visit, Emergency e uma FAQ geral na Home (ver 5.4).
 - O formulário de contato e o pedido de horário enviam e-mail de verdade.
 - Lighthouse ≥ 95 em Performance, Accessibility e Best Practices, medido no
   celular, nas páginas principais. Em SEO, todos os itens passam exceto o de
@@ -175,6 +177,10 @@ A referência visual é `prototypes/hero-preview.html`, aprovada pelo dono. Ela
 | `/contact` | Formulário de contato, mapa, horários, telefone e endereço |
 | `/book` | Formulário de pedido de horário. Todos os botões "Book an appointment" apontam para cá |
 | 404 | Página personalizada, no tom da marca, com links úteis |
+| `/insurance` | Insurance & payment: convênios PPO aceitos, como funciona o faturamento ("we file the claims for you"), formas de pagamento, financiamento e um plano de assinatura próprio para quem não tem convênio (Bright Smile Membership) |
+| `/first-visit` | Your first visit: o passo a passo da primeira consulta, numerado porque é uma sequência real, com o que levar e quanto tempo leva. Fala diretamente com quem tem medo de dentista |
+| `/emergency` | Dental emergencies: o que fazer agora (dente quebrado, dor forte, dente arrancado), atendimento no mesmo dia e o botão de ligar em destaque. Uma linha discreta "Dental emergency? Call …" aparece no topo de todas as páginas |
+| Home (FAQ) | Uma seção de perguntas frequentes gerais na Home ("Do you see kids?", "Are you accepting new patients?", "Do you take my insurance?"), antes da chamada final |
 
 ### 5.5 Formulários e e-mail
 
@@ -265,7 +271,8 @@ A referência visual é `prototypes/hero-preview.html`, aprovada pelo dono. Ela
 - *(Decisão do construtor)* O site vai ao ar cedo, nas primeiras etapas, com
   uma Home simples, e cada etapa seguinte publica o que avançou. Assim
   existe sempre um link funcionando, mesmo antes de tudo ficar pronto. Não há
-  prazo definido; o escopo total estimado é de 30 a 40 horas.
+  prazo definido; o escopo total estimado é de 30 a 40 horas. Com as 4
+  seções acrescentadas, ficam mais 3 a 4 horas.
 
 ### 5.10 Qualidade
 
