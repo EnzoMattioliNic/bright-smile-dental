@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fontCredits, photoCredits } from '../data/credits';
+---
+
+<BaseLayout
+  title="Credits"
+  description="Photo and font credits for this demo website. Bright Smile Family Dental is a fictional business, and the people pictured are not its staff or patients."
+>
+  <section class="credits">
+    <h1>Credits</h1>
+    <p class="lead">
+      Bright Smile Family Dental is a fictional business made for a web design portfolio. The people in the photos are
+      not real staff or patients, and the names on the team page are invented.
+    </p>
+
+    <h2>Photos</h2>
+    <p>All photos come from <a href="https://unsplash.com">Unsplash</a> and are used under the Unsplash License.</p>
+    <ul class="credits__list">
+      {
+        photoCredits.map((c) => (
+          <li>
+            <span class="credits__use">{c.usedFor}</span>
+            <span>
+              <a href={c.photoUrl}>Photo</a> by <a href={c.profileUrl}>{c.photographer}</a>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Fonts</h2>
+    <ul class="credits__list">
+      {
+        fontCredits.map((f) => (
+          <li>
+            <span class="credits__use">{f.name}</span>
+            <span>
+              by <a href={f.url}>{f.by}</a>, SIL Open Font License
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .credits {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(48px, 7vw, 110px) var(--gutter) clamp(80px, 10vw, 150px);
+  }
+
+  h1 {
+    margin: 0 0 0.4em;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .lead {
+    font-size: var(--text-lead);
+    max-width: 52ch;
+  }
+
+  h2 {
+    margin-top: 56px;
+    font-size: 1.6rem;
+  }
+
+  .credits__list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+
+  .credits__list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 4px 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-surface);
+  }
+
+  .credits__use {
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .credits__list li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
