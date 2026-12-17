@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import HoursList from '../components/HoursList.astro';
+import MapBlock from '../components/MapBlock.astro';
+import business from '../data/business';
+import { bookHref } from '../data/navigation';
+
+// Rendered on each visit, so ?status= works even without JavaScript.
+export const prerender = false;
+
+const { street, city, region, postalCode } = business.address;
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Call, email, or send us a message. Bright Smile Family Dental, South Austin, TX. Open Monday to Friday from 7:30 AM."
+>
+  <div class="contact">
+    <header class="contact__intro">
+      <h1>Questions? Ask us anything.</h1>
+      <p class="lead">
+        Insurance, costs, a worried kid, a tooth that feels off. Send a note and a real person from our front desk
+        will answer. Ready to come in? <a href={bookHref}>Request an appointment</a> instead.
+      </p>
+    </header>
+
+    <div class="contact__form">
+      <ContactForm />
+    </div>
+
+    <aside class="contact__details" aria-label="Contact details">
+      <h2>Call or visit</h2>
+      <p class="contact__phone">
+        <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
+      </p>
+      <p><a href={`mailto:${business.email}`}>{business.email}</a></p>
+      <address>
+        {street}<br />
+        {city}, {region} {postalCode}
+      </address>
+
+      <h2>Hours</h2>
+      <HoursList />
+    </aside>
+  </div>
+
+  <MapBlock />
+</BaseLayout>
+
+<style>
+  .contact {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(32px, 5vw, 72px) var(--gutter) clamp(64px, 8vw, 120px);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  .contact__intro {
+    grid-column: 1 / span 8;
+    margin-bottom: clamp(40px, 5vw, 64px);
+  }
+
+  h1 {
+    margin: 0 0 0.4em;
+    font-size: clamp(2.6rem, 6vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .lead {
+    font-size: var(--text-lead);
+    max-width: 52ch;
+  }
+
+  .contact__form {
+    grid-column: 1 / span 7;
+  }
+
+  .contact__details {
+    grid-column: 9 / -1;
+  }
+
+  .contact__details h2 {
+    font-size: 1.4rem;
+    margin-top: 40px;
+  }
+
+  .contact__details h2:first-child {
+    margin-top: 0;
+  }
+
+  .contact__phone {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    margin-bottom: 8px;
+  }
+
+  .contact__phone a {
+    color: var(--color-action);
+    text-decoration: none;
+  }
+
+  .contact__phone a:hover {
+    text-decoration: underline;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  @media (max-width: 960px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact__intro,
+    .contact__form,
+    .contact__details {
+      grid-column: 1;
+    }
+
+    .contact__details {
+      margin-top: 56px;
+    }
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/BookingForm.astro';
+import SmileStroke from '../components/SmileStroke.astro';
+import business from '../data/business';
+
+// Rendered on each visit, so ?service= and ?status= work even without JavaScript.
+export const prerender = false;
+
+const services = (await getCollection('services'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({ slug: s.id, title: s.data.title }));
+
+const selected = Astro.url.searchParams.get('service');
+---
+
+<BaseLayout
+  title="Book an Appointment"
+  description="Request a dental appointment in South Austin, TX. Tell us the days and times that work, and we’ll confirm within one business day."
+>
+  <div class="book">
+    <header class="book__intro">
+      <h1>
+        Request an appointment.
+        <SmileStroke variant="underline" animate class="book__smile" />
+      </h1>
+      <p class="lead">
+        Tell us what works for your family. We’ll find a time, usually within the same week.
+      </p>
+
+      <h2>What happens next</h2>
+      <ol class="steps">
+        <li>We look at the schedule for the days and times you picked.</li>
+        <li>We call or email you within one business day to confirm.</li>
+        <li>You get a reminder by text two days before your visit.</li>
+      </ol>
+
+      <p class="book__urgent">
+        In pain or something broke? Don’t wait for a reply. Call <a href={`tel:${business.phoneE164}`}
+          >{business.phoneDisplay}</a
+        > or see <a href="/emergency">dental emergencies</a>.
+      </p>
+    </header>
+
+    <div class="book__form">
+      <BookingForm services={services} selected={selected} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .book {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(32px, 5vw, 72px) var(--gutter) clamp(80px, 10vw, 150px);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  .book__intro {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: 24px;
+  }
+
+  .book__form {
+    grid-column: 6 / -1;
+    padding-top: 12px;
+  }
+
+  h1 {
+    position: relative;
+    margin: 0 0 0.6em;
+    font-size: clamp(2.6rem, 5vw, 4.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  h1 :global(.book__smile) {
+    display: block;
+    width: 60%;
+    height: 0.35em;
+    margin-top: 0.1em;
+  }
+
+  .lead {
+    font-size: var(--text-lead);
+    max-width: 34ch;
+  }
+
+  h2 {
+    margin-top: 44px;
+    font-size: 1.4rem;
+  }
+
+  .steps {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  .steps li {
+    margin-bottom: 10px;
+  }
+
+  .steps li::marker {
+    color: var(--color-action);
+    font-weight: 600;
+  }
+
+  .book__urgent {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-surface);
+    font-size: var(--text-small);
+  }
+
+  @media (max-width: 960px) {
+    .book {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .book__intro,
+    .book__form {
+      grid-column: 1;
+    }
+
+    .book__intro {
+      position: static;
+    }
+
+    .book__form {
+      margin-top: 40px;
+    }
+  }
+</style>

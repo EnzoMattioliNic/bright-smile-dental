@@ -12,6 +12,7 @@
   --color-soft: #a9dcd3;        /* pool */
   --color-accent: #e8b23a;      /* sun: only for the hand-drawn smile stroke */
   --color-on-action: #ffffff;
+  --color-error: #a3352b;      /* brick: form errors only */
 
   /* Fonts */
   --font-display: 'Fraunces Variable', Georgia, serif;

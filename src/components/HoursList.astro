@@ -1,0 +1,49 @@
+---
+/** Opening hours as a definition list, from business.ts. Weekend shown as closed. */
+import business from '../data/business';
+import { formatHours } from '../lib/hours';
+
+interface Props {
+  class?: string;
+}
+
+const hours = formatHours(business.hours);
+---
+
+<dl class:list={['hours', Astro.props.class]}>
+  {
+    hours.map((h) => (
+      <div>
+        <dt>{h.label}</dt>
+        <dd>{h.time}</dd>
+      </div>
+    ))
+  }
+  <div>
+    <dt>Saturday – Sunday</dt>
+    <dd>Closed</dd>
+  </div>
+</dl>
+
+<style>
+  .hours {
+    margin: 0;
+  }
+
+  .hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-surface);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+  }
+</style>

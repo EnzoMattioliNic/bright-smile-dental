@@ -1,0 +1,130 @@
+---
+/**
+ * Appointment request form. Posts to /api/book; works with or without JavaScript
+ * (see src/scripts/forms.ts for the in-page version).
+ */
+import '../styles/forms.css';
+import business from '../data/business';
+import { TIMES_OF_DAY, WEEKDAYS } from '../lib/forms/validate';
+import FormStatus from './FormStatus.astro';
+
+interface Props {
+  services: { slug: string; title: string }[];
+  /** Service slug to pre-select, e.g. from ?service=teeth-whitening */
+  selected?: string | null;
+}
+
+const { services, selected } = Astro.props;
+const preselected = selected && services.some((s) => s.slug === selected) ? selected : '';
+---
+
+<div class="form-wrap" data-form-wrap>
+  <FormStatus />
+
+  <form class="form" action="/api/book" method="post" data-ajax-form>
+    <div class="field">
+      <label for="book-name">Full name</label>
+      <input id="book-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="book-name-error" />
+      <p class="field-error" id="book-name-error" data-error-for="name" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="book-email">Email</label>
+      <input id="book-email" name="email" type="email" autocomplete="email" required aria-describedby="book-email-error" />
+      <p class="field-error" id="book-email-error" data-error-for="email" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="book-phone">Phone</label>
+      <input
+        id="book-phone"
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel-national"
+        required
+        aria-describedby="book-phone-error"
+      />
+      <p class="field-error" id="book-phone-error" data-error-for="phone" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="book-service">What is the visit for?</label>
+      <select id="book-service" name="service" required aria-describedby="book-service-error">
+        <option value="" disabled selected={!preselected}>Choose one</option>
+        {
+          services.map((s) => (
+            <option value={s.slug} selected={s.slug === preselected}>
+              {s.title}
+            </option>
+          ))
+        }
+        <option value="other">Something else</option>
+      </select>
+      <p class="field-error" id="book-service-error" data-error-for="service" hidden></p>
+    </div>
+
+    <fieldset class="choices">
+      <legend>Are you new to our office?</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="newPatient" value="yes" /> Yes, first visit</label>
+        <label class="chip"><input type="radio" name="newPatient" value="no" /> No, I’ve been here before</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="choices" aria-describedby="book-days-error">
+      <legend>Which days work for you? <span class="hint">Pick all that apply.</span></legend>
+      <div class="chips">
+        {
+          WEEKDAYS.map((d) => (
+            <label class="chip">
+              <input type="checkbox" name="days" value={d} /> {d}
+            </label>
+          ))
+        }
+      </div>
+      <p class="field-error" id="book-days-error" data-error-for="days" hidden></p>
+    </fieldset>
+
+    <fieldset class="choices">
+      <legend>What time of day?</legend>
+      <div class="chips">
+        {
+          TIMES_OF_DAY.map((t) => (
+            <label class="chip">
+              <input type="radio" name="timeOfDay" value={t} checked={t === 'Any time'} /> {t}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="field field--full">
+      <label for="book-notes">Anything we should know? <span class="hint">Optional</span></label>
+      <textarea id="book-notes" name="notes" maxlength="2000" aria-describedby="book-notes-error"></textarea>
+      <p class="field-error" id="book-notes-error" data-error-for="notes" hidden></p>
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="book-company">Company website</label>
+      <input id="book-company" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="form__actions">
+      <button class="btn" type="submit" data-label="Request appointment">Request appointment</button>
+      <p>This is a request. We’ll call or email within one business day to confirm a time.</p>
+    </div>
+  </form>
+
+  <div class="form-done" data-form-done tabindex="-1" hidden>
+    <h2>Thanks, we’ve got your request.</h2>
+    <p>
+      We’ll call or email you within one business day to confirm a time. If it’s urgent, call us at
+      <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>.
+    </p>
+  </div>
+</div>
+
+<script>
+  import '../scripts/forms.ts';
+</script>

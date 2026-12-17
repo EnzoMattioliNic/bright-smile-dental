@@ -1,0 +1,68 @@
+---
+/**
+ * Embedded Google map of the practice's area (no exact pin: the address is fictional).
+ * Lazy-loaded so it costs nothing until the visitor scrolls to it.
+ */
+import business from '../data/business';
+
+const q = encodeURIComponent(business.mapQuery);
+const embed = `https://www.google.com/maps?q=${q}&z=13&hl=en&output=embed`;
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+---
+
+<section class="map" aria-labelledby="map-title">
+  <h2 id="map-title" class="sr-only">Map</h2>
+  <div class="map__frame">
+    <iframe
+      src={embed}
+      title={`Map of ${business.mapQuery}`}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <p>
+    <a class="map__link" href={directions} target="_blank" rel="noopener">Get directions<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
+    <span>Free parking in front of the building.</span>
+  </p>
+</section>
+
+<style>
+  .map {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--gutter) clamp(80px, 10vw, 150px);
+  }
+
+  .map__frame {
+    aspect-ratio: 21 / 8;
+    border-radius: 36px 120px 36px 36px;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: saturate(0.6);
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 18px 0 0;
+  }
+
+  .map__link {
+    font-weight: 600;
+    color: var(--color-action);
+  }
+
+  @media (max-width: 700px) {
+    .map__frame {
+      aspect-ratio: 4 / 3;
+      border-radius: 28px 72px 28px 28px;
+    }
+  }
+</style>

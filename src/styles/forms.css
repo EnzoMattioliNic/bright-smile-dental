@@ -1,0 +1,175 @@
+/* Shared styles for the contact and booking forms. */
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 24px;
+}
+
+.field,
+.choices {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field--full,
+.choices {
+  grid-column: 1 / -1;
+}
+
+.field label,
+.choices legend {
+  font-weight: 600;
+}
+
+.field .hint {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border: 1.5px solid color-mix(in srgb, var(--color-text) 35%, transparent);
+  border-radius: 14px;
+  background: #fbfcfa;
+  color: var(--color-text);
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.field select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2312302c' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-action);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-action) 30%, transparent);
+}
+
+.field [aria-invalid='true'],
+.chip:has([aria-invalid='true']) {
+  border-color: var(--color-error);
+}
+
+.choices {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1.5px solid color-mix(in srgb, var(--color-text) 35%, transparent);
+  border-radius: var(--radius-pill);
+  background: #fbfcfa;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.chip input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-action);
+}
+
+.chip:has(input:checked) {
+  background: var(--color-soft);
+  border-color: var(--color-action);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 3px solid var(--color-action);
+  outline-offset: 2px;
+}
+
+.chip input:focus-visible {
+  outline: none;
+}
+
+.field-error {
+  margin: 0;
+  color: var(--color-error);
+  font-weight: 600;
+  font-size: var(--text-small);
+}
+
+.form__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 8px;
+}
+
+.form__actions p {
+  margin: 0;
+  font-size: var(--text-small);
+}
+
+/* Honeypot: off screen for people, skipped by screen readers and the Tab key. */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-done {
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--color-soft);
+  border-radius: 28px;
+}
+
+.form-done h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.form-done p {
+  margin: 0;
+  max-width: 46ch;
+}
+
+.form-done:focus {
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

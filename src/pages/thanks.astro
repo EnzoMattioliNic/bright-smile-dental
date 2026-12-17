@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SmileStroke from '../components/SmileStroke.astro';
+import business from '../data/business';
+
+// Shown after a form is sent without JavaScript. Rendered per visit to read ?form=.
+export const prerender = false;
+
+const form = Astro.url.searchParams.get('form');
+
+const copy =
+  form === 'book'
+    ? {
+        title: 'Thanks, we’ve got your request.',
+        text: 'We’ll call or email you within one business day to confirm a time.',
+      }
+    : {
+        title: 'Thanks for your message.',
+        text: 'We’ll get back to you within one business day.',
+      };
+---
+
+<BaseLayout title="Thank You" description="Your message was sent to Bright Smile Family Dental." noindex>
+  <section class="thanks">
+    <h1>
+      {copy.title}
+      <SmileStroke variant="underline" animate class="thanks__smile" />
+    </h1>
+    <p>
+      {copy.text} If it’s urgent, call us at <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>.
+    </p>
+    <div class="thanks__links">
+      <a class="btn" href="/">Back to the home page</a>
+      <a href="/first-visit">What to expect at your first visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(64px, 10vw, 160px) var(--gutter);
+  }
+
+  h1 {
+    margin: 0 0 0.6em;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  h1 :global(.thanks__smile) {
+    display: block;
+    width: 50%;
+    height: 0.35em;
+    margin-top: 0.15em;
+  }
+
+  p {
+    font-size: var(--text-lead);
+    max-width: 44ch;
+  }
+
+  .thanks__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 36px;
+  }
+</style>

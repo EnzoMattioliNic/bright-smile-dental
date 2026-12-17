@@ -1,0 +1,47 @@
+---
+/**
+ * Message area above a form.
+ * - Without JavaScript: shows the result of a redirect (?status=invalid|error).
+ * - With JavaScript: forms.ts writes into it; aria-live makes screen readers announce it.
+ */
+import business from '../data/business';
+
+const messages = {
+  invalid: `Some details were missing or didn’t look right. Please check the form and try again, or call us at ${business.phoneDisplay}.`,
+  error: `We couldn’t send your request. Please call us at ${business.phoneDisplay}.`,
+  fix: 'Please fix the highlighted fields.',
+};
+
+const status = Astro.url.searchParams.get('status');
+const initial = status === 'invalid' || status === 'error' ? messages[status] : '';
+---
+
+<div
+  class="form-status"
+  data-form-status
+  data-msg-invalid={messages.invalid}
+  data-msg-error={messages.error}
+  data-msg-fix={messages.fix}
+  aria-live="polite"
+>
+  {initial && <p>{initial}</p>}
+</div>
+
+<style>
+  .form-status:empty {
+    display: none;
+  }
+
+  .form-status {
+    margin-bottom: 28px;
+    padding: 16px 20px;
+    border-left: 4px solid var(--color-error);
+    background: #f8e9e6;
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .form-status :global(p) {
+    margin: 0;
+  }
+</style>

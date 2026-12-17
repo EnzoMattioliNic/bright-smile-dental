@@ -1,0 +1,65 @@
+---
+/** Contact form. Posts to /api/contact; works with or without JavaScript. */
+import '../styles/forms.css';
+import business from '../data/business';
+import FormStatus from './FormStatus.astro';
+---
+
+<div class="form-wrap" data-form-wrap>
+  <FormStatus />
+
+  <form class="form" action="/api/contact" method="post" data-ajax-form>
+    <div class="field">
+      <label for="contact-name">Name</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="contact-name-error" />
+      <p class="field-error" id="contact-name-error" data-error-for="name" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="contact-email">Email</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error" />
+      <p class="field-error" id="contact-email-error" data-error-for="email" hidden></p>
+    </div>
+
+    <div class="field field--full">
+      <label for="contact-phone">Phone <span class="hint">Optional</span></label>
+      <input
+        id="contact-phone"
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel-national"
+        aria-describedby="contact-phone-error"
+      />
+      <p class="field-error" id="contact-phone-error" data-error-for="phone" hidden></p>
+    </div>
+
+    <div class="field field--full">
+      <label for="contact-message">How can we help?</label>
+      <textarea id="contact-message" name="message" required maxlength="2000" aria-describedby="contact-message-error"></textarea>
+      <p class="field-error" id="contact-message-error" data-error-for="message" hidden></p>
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="contact-company">Company website</label>
+      <input id="contact-company" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="form__actions">
+      <button class="btn" type="submit" data-label="Send message">Send message</button>
+      <p>We reply within one business day.</p>
+    </div>
+  </form>
+
+  <div class="form-done" data-form-done tabindex="-1" hidden>
+    <h2>Thanks for your message.</h2>
+    <p>
+      We’ll get back to you within one business day. For anything urgent, call
+      <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>.
+    </p>
+  </div>
+</div>
+
+<script>
+  import '../scripts/forms.ts';
+</script>
