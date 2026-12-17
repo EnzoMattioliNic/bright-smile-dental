@@ -1,0 +1,41 @@
+---
+/** A thin line above the header on every page. Not sticky, not dismissible. */
+import business from '../data/business';
+---
+
+<p class="emergency-line">
+  <span>Dental emergency?</span>{' '}
+  <a href={`tel:${business.phoneE164}`}>Call {business.phoneDisplay}</a>
+  <span class="emergency-line__more">
+    {' '}for same-day visits when you need them, or <a href="/emergency">see what to do now</a>.
+  </span>
+</p>
+
+<style>
+  .emergency-line {
+    margin: 0;
+    padding: 8px var(--gutter);
+    background: var(--color-action-deep);
+    color: var(--color-bg);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .emergency-line a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 3px;
+  }
+
+  .emergency-line a:focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  @media (max-width: 560px) {
+    .emergency-line__more {
+      display: none;
+    }
+  }
+</style>

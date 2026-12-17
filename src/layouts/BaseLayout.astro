@@ -9,6 +9,7 @@ import Footer from '../components/Footer.astro';
 import Seo from '../components/Seo.astro';
 import PebbleShapes from '../components/PebbleShapes.astro';
 import BookBar from '../components/BookBar.astro';
+import EmergencyLine from '../components/EmergencyLine.astro';
 
 interface Props {
   title?: string;
@@ -34,6 +35,7 @@ const { title, description, image, noindex = false, jsonLd = [] } = Astro.props;
   <body>
     <PebbleShapes />
     <a class="skip-link" href="#main">Skip to content</a>
+    <EmergencyLine />
     <Header />
     <main id="main" tabindex="-1">
       <slot />

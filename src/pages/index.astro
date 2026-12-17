@@ -4,7 +4,9 @@ import Hero from '../components/Hero.astro';
 import TrustNumbers from '../components/TrustNumbers.astro';
 import ServiceHighlights from '../components/ServiceHighlights.astro';
 import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
+import { homeFaq } from '../data/homeFaq';
 ---
 
 <BaseLayout description="Gentle, unhurried family dentistry in South Austin, TX. Cleanings, whitening, implants, and same-week appointments.">
@@ -12,5 +14,6 @@ import FinalCta from '../components/FinalCta.astro';
   <TrustNumbers />
   <ServiceHighlights />
   <Testimonials />
+  <Faq items={homeFaq} title="Questions families ask us" id="home-faq-title" />
   <FinalCta />
 </BaseLayout>

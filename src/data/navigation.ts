@@ -16,4 +16,5 @@ export const bookHref = '/book';
 export const patientLinks: NavLink[] = [
   { label: 'Insurance & payment', href: '/insurance' },
   { label: 'Your first visit', href: '/first-visit' },
+  { label: 'Dental emergencies', href: '/emergency' },
 ];
