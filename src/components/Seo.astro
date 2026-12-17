@@ -3,16 +3,15 @@
  * Everything search engines and social networks read from <head>:
  * title, description, canonical URL, share image (Open Graph) and structured data (JSON-LD).
  */
-import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import business from '../data/business';
 import { blogPostingSchema, breadcrumbSchema, dentistSchema, pageTitle } from '../lib/seo';
-import defaultShareImage from '../assets/photos/hero-family.jpg';
+import defaultShareImage from '../assets/og/hero-family.jpg';
 
 interface Props {
   title?: string;
   description: string;
-  /** Photo for the share preview; cropped to 1200×630. Defaults to the family photo. */
+  /** The page's photo. Its 1200×630 share version comes from src/assets/og (see scripts/og-images.mjs). */
   image?: ImageMetadata;
   noindex?: boolean;
   /** Blog posts: adds BlogPosting data and og:type article. */
@@ -27,16 +26,17 @@ const fullTitle = pageTitle(title);
 const canonical = new URL(Astro.url.pathname, site).href;
 const blockIndexing = business.isDemo || noindex;
 
-// Share image: the page's photo, cropped around its most interesting part ("attention").
-const share = await getImage({
-  src: image ?? defaultShareImage,
-  width: 1200,
-  height: 630,
-  fit: 'cover',
-  position: 'attention',
-  format: 'jpg',
-  quality: 78,
-});
+// Share image: the hand-framed 1200×630 version of the page's photo (same file name in src/assets/og).
+const shareImages = import.meta.glob<{ default: ImageMetadata }>('../assets/og/*.jpg', { eager: true });
+function shareFor(photo?: ImageMetadata): ImageMetadata {
+  if (!photo) return defaultShareImage;
+  for (const [path, mod] of Object.entries(shareImages)) {
+    const name = path.split('/').pop()!.replace(/\.jpg$/, '');
+    if (photo.src.includes(`/${name}.`)) return mod.default;
+  }
+  return defaultShareImage;
+}
+const share = shareFor(image);
 const imageUrl = new URL(share.src, site).href;
 
 // Breadcrumbs for inner pages: Home › Section › Page.
@@ -70,8 +70,8 @@ const structuredData = [
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content={imageUrl} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content={String(share.width)} />
+<meta property="og:image:height" content={String(share.height)} />
 <meta property="og:image:alt" content={`${business.name}, family dentist in South Austin, TX`} />
 
 <meta name="twitter:card" content="summary_large_image" />
