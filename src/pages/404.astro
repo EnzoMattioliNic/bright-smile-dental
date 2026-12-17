@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SmileStroke from '../components/SmileStroke.astro';
+import business from '../data/business';
+import { bookHref } from '../data/navigation';
+
+const links = [
+  { label: 'Home page', href: '/', text: 'Start over from the front door.' },
+  { label: 'Our services', href: '/services', text: 'Cleanings, whitening, implants and more.' },
+  { label: 'Book an appointment', href: bookHref, text: 'Tell us which days work for you.' },
+];
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="This page doesn’t exist. Find your way back to Bright Smile Family Dental, or call us."
+  noindex
+>
+  <section class="nf">
+    <h1>
+      This page must have skipped its checkup.
+      <SmileStroke variant="underline" animate class="nf__smile" />
+    </h1>
+    <p class="lead">
+      The link may be old or mistyped. Here’s where most people were headed, or call us at{' '}
+      <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>.
+    </p>
+
+    <ul class="nf__links">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+            <span>{l.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(56px, 9vw, 140px) var(--gutter) clamp(80px, 11vw, 170px);
+  }
+
+  h1 {
+    max-width: 14ch;
+    margin: 0 0 0.5em;
+    font-size: clamp(2.8rem, 7.4vw, 6.8rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  h1 :global(.nf__smile) {
+    display: block;
+    width: min(60%, 420px);
+    height: 0.3em;
+    margin-top: 0.15em;
+  }
+
+  .lead {
+    font-size: var(--text-lead);
+    max-width: 46ch;
+  }
+
+  .nf__links {
+    list-style: none;
+    margin: clamp(40px, 5vw, 72px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .nf__links li {
+    display: grid;
+    gap: 6px;
+    padding-top: 18px;
+    border-top: 2px solid var(--color-action);
+  }
+
+  .nf__links a {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+    color: var(--color-text);
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 6px;
+  }
+
+  @media (max-width: 760px) {
+    .nf__links {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

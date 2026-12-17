@@ -1,26 +1,61 @@
 ---
 /**
- * Everything search engines and social networks read from <head>.
- * Structured data (JSON-LD) and share images are completed in stage 10.
+ * Everything search engines and social networks read from <head>:
+ * title, description, canonical URL, share image (Open Graph) and structured data (JSON-LD).
  */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import business from '../data/business';
+import { blogPostingSchema, breadcrumbSchema, dentistSchema, pageTitle } from '../lib/seo';
+import defaultShareImage from '../assets/photos/hero-family.jpg';
 
 interface Props {
   title?: string;
   description: string;
-  /** Absolute or root-relative URL of the 1200×630 share image. */
-  image?: string;
+  /** Photo for the share preview; cropped to 1200×630. Defaults to the family photo. */
+  image?: ImageMetadata;
   noindex?: boolean;
+  /** Blog posts: adds BlogPosting data and og:type article. */
+  article?: { pubDate: Date; updatedDate?: Date; author: string };
   jsonLd?: object[];
 }
 
-const { title, description, image, noindex = false, jsonLd = [] } = Astro.props;
+const { title, description, image, noindex = false, article, jsonLd = [] } = Astro.props;
 
 const site = (Astro.site?.href ?? business.siteUrl).replace(/\/$/, '');
-const fullTitle = title ? `${title} | ${business.name}` : business.name;
+const fullTitle = pageTitle(title);
 const canonical = new URL(Astro.url.pathname, site).href;
-const imageUrl = image ? new URL(image, site).href : undefined;
 const blockIndexing = business.isDemo || noindex;
+
+// Share image: the page's photo, cropped around its most interesting part ("attention").
+const share = await getImage({
+  src: image ?? defaultShareImage,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  position: 'attention',
+  format: 'jpg',
+  quality: 78,
+});
+const imageUrl = new URL(share.src, site).href;
+
+// Breadcrumbs for inner pages: Home › Section › Page.
+const SECTIONS: Record<string, string> = { services: 'Services', blog: 'Blog' };
+const segments = Astro.url.pathname.split('/').filter(Boolean);
+const crumbs = [{ name: 'Home', url: `${site}/` }];
+if (segments.length > 1 && SECTIONS[segments[0]]) {
+  crumbs.push({ name: SECTIONS[segments[0]], url: `${site}/${segments[0]}/` });
+}
+if (segments.length) crumbs.push({ name: title ?? SECTIONS[segments[0]] ?? segments[0], url: canonical });
+
+const structuredData = [
+  dentistSchema(business, new URL(defaultShareImage.src, site).href),
+  ...(segments.length && !noindex ? [breadcrumbSchema(crumbs)] : []),
+  ...(article
+    ? [blogPostingSchema({ title: title ?? business.name, description, url: canonical, image: imageUrl, ...article })]
+    : []),
+  ...jsonLd,
+];
 ---
 
 <title>{fullTitle}</title>
@@ -28,19 +63,20 @@ const blockIndexing = business.isDemo || noindex;
 <link rel="canonical" href={canonical} />
 {blockIndexing && <meta name="robots" content="noindex, nofollow" />}
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={article ? 'article' : 'website'} />
 <meta property="og:site_name" content={business.name} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content="en_US" />
-{imageUrl && <meta property="og:image" content={imageUrl} />}
-{imageUrl && <meta property="og:image:width" content="1200" />}
-{imageUrl && <meta property="og:image:height" content="630" />}
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${business.name}, family dentist in South Austin, TX`} />
 
-<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
-{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+<meta name="twitter:image" content={imageUrl} />
 
-{jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+{structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}

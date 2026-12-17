@@ -1,6 +1,6 @@
 ---
 title: How often should kids see the dentist?
-description: When to book your child’s first visit, how often to come back, and simple ways to make checkups something kids actually look forward to.
+description: When to book your child’s first dental visit, how often to come back, and simple ways to make checkups something kids actually look forward to.
 pubDate: 2026-09-15
 author: Dr. Marcus Reyes, DDS
 cover: ../../assets/photos/dentist-boy.jpg

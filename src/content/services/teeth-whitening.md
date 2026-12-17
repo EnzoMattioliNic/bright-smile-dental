@@ -20,7 +20,7 @@ faq:
     a: No. Whitening only works on natural teeth. If you have visible crowns or fillings, we’ll talk through how to keep everything matching.
 order: 2
 seoTitle: Teeth Whitening in South Austin
-seoDescription: Professional in-office and take-home teeth whitening in South Austin, TX, with less sensitivity and realistic results.
+seoDescription: Professional in-office and take-home teeth whitening in South Austin, TX. Less sensitivity, natural-looking results, and a realistic shade goal before we start.
 ---
 
 Before anything else, we make sure whitening is right for you. Cavities or sore gums get treated first, because whitening on top of them can hurt.

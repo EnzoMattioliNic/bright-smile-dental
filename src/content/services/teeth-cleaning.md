@@ -20,7 +20,7 @@ faq:
     a: Most PPO plans cover two cleanings and exams a year at little or no cost to you. We check your benefits before your visit.
 order: 1
 seoTitle: Teeth Cleaning in South Austin
-seoDescription: Gentle teeth cleanings and checkups for the whole family in South Austin, TX. Same-week appointments and most PPO plans accepted.
+seoDescription: Gentle teeth cleanings and checkups for the whole family in South Austin, TX, from toddlers to grandparents. Same-week appointments, most PPO plans accepted.
 ---
 
 Your hygienist starts with a quick conversation: anything bothering you, any changes in your health, anything you’d like us to look at.

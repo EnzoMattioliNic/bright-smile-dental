@@ -18,7 +18,7 @@ const { Content } = await render(service);
 const bookUrl = `${bookHref}?service=${service.id}`;
 ---
 
-<BaseLayout title={data.seoTitle} description={data.seoDescription}>
+<BaseLayout title={data.seoTitle} description={data.seoDescription} image={data.heroImage}>
   <article>
     <header class="svc-hero">
       <nav class="crumbs" aria-label="Breadcrumb">

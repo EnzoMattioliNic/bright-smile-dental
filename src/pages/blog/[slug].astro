@@ -19,7 +19,12 @@ const service = data.relatedService ? await getEntry('services', data.relatedSer
 const bookUrl = service ? `${bookHref}?service=${service.id}` : bookHref;
 ---
 
-<BaseLayout title={data.title} description={data.description} image={data.cover.src}>
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  image={data.cover}
+  article={{ pubDate: data.pubDate, updatedDate: data.updatedDate, author: data.author }}
+>
   <article class="post">
     <header class="post__header">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog">Blog</a></nav>
