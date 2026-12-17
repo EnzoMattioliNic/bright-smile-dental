@@ -12,6 +12,8 @@ export interface Business {
   name: string;
   shortName: string;
   tagline: string;
+  /** Small line under the logo, e.g. "Family Dental, Austin TX". */
+  brandLine: string;
   phoneDisplay: string;
   phoneE164: string;
   email: string;
@@ -34,6 +36,7 @@ const business: Business = {
   name: 'Bright Smile Family Dental',
   shortName: 'Bright Smile',
   tagline: 'Smiles that run in the family.',
+  brandLine: 'Family Dental, Austin TX',
   phoneDisplay: '(512) 555-0148',
   phoneE164: '+15125550148',
   email: 'hello@brightsmile.example',

@@ -44,7 +44,7 @@ const { street, city, region, postalCode } = business.address;
       </dl>
     </div>
 
-    <nav aria-label="Footer">
+    <nav aria-label="Footer" id="footer-nav">
       <h2 class="footer-heading">Explore</h2>
       <ul>
         <li><a href="/">Home</a></li>
@@ -57,7 +57,13 @@ const { street, city, region, postalCode } = business.address;
 
   <div class="footer-bottom">
     <p>© {year} {business.name}</p>
-    <p class="demo-note">Demo website — fictional business · <a href="/credits">Photo credits</a></p>
+    {
+      business.isDemo && (
+        <p class="demo-note">
+          Demo website — fictional business · <a href="/credits">Photo credits</a>
+        </p>
+      )
+    }
   </div>
 </footer>
 

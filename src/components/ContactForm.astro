@@ -3,6 +3,7 @@
 import '../styles/forms.css';
 import business from '../data/business';
 import FormStatus from './FormStatus.astro';
+import { PHONE_PATTERN } from '../lib/forms/validate';
 ---
 
 <div class="form-wrap" data-form-wrap>
@@ -17,7 +18,7 @@ import FormStatus from './FormStatus.astro';
 
     <div class="field">
       <label for="contact-email">Email</label>
-      <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error" />
+      <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="contact-email-error" />
       <p class="field-error" id="contact-email-error" data-error-for="email" hidden></p>
     </div>
 
@@ -29,6 +30,8 @@ import FormStatus from './FormStatus.astro';
         type="tel"
         inputmode="tel"
         autocomplete="tel-national"
+        pattern={PHONE_PATTERN}
+        title="A 10-digit US phone number, like (512) 555-0148"
         aria-describedby="contact-phone-error"
       />
       <p class="field-error" id="contact-phone-error" data-error-for="phone" hidden></p>

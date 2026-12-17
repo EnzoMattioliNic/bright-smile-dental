@@ -5,7 +5,7 @@
  */
 import '../styles/forms.css';
 import business from '../data/business';
-import { TIMES_OF_DAY, WEEKDAYS } from '../lib/forms/validate';
+import { PHONE_PATTERN, TIMES_OF_DAY, WEEKDAYS } from '../lib/forms/validate';
 import FormStatus from './FormStatus.astro';
 
 interface Props {
@@ -30,7 +30,7 @@ const preselected = selected && services.some((s) => s.slug === selected) ? sele
 
     <div class="field">
       <label for="book-email">Email</label>
-      <input id="book-email" name="email" type="email" autocomplete="email" required aria-describedby="book-email-error" />
+      <input id="book-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="book-email-error" />
       <p class="field-error" id="book-email-error" data-error-for="email" hidden></p>
     </div>
 
@@ -43,6 +43,8 @@ const preselected = selected && services.some((s) => s.slug === selected) ? sele
         inputmode="tel"
         autocomplete="tel-national"
         required
+        pattern={PHONE_PATTERN}
+        title="A 10-digit US phone number, like (512) 555-0148"
         aria-describedby="book-phone-error"
       />
       <p class="field-error" id="book-phone-error" data-error-for="phone" hidden></p>

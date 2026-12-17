@@ -21,6 +21,31 @@ export interface HandleOptions {
   to: string | undefined;
   serviceSlugs: string[];
   business: Business;
+  /** Service slug → title shown in the e-mail (e.g. "TMJ treatment"). */
+  serviceTitles?: Record<string, string>;
+  /** Rate limit check for this request; false = too many requests. */
+  allow?: () => boolean;
+}
+
+/**
+ * Simple per-address limit: at most `limit` posts per `windowMs`.
+ * Kept in memory, so it is best effort (each server instance counts on its own),
+ * enough to stop one script flooding the office inbox. For a busy client site,
+ * add a rate-limit rule in Vercel's Firewall too.
+ */
+export function createRateLimiter({ limit, windowMs }: { limit: number; windowMs: number }) {
+  const hits = new Map<string, number[]>();
+  return (key: string, now = Date.now()): boolean => {
+    const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
+    if (hits.size > 5000) hits.clear(); // never grows without bound
+    if (recent.length >= limit) {
+      hits.set(key, recent);
+      return false;
+    }
+    recent.push(now);
+    hits.set(key, recent);
+    return true;
+  };
 }
 
 /** Hidden field real people never fill in. Bots usually do. */
@@ -47,7 +72,7 @@ function redirect(location: string): Response {
 }
 
 export async function handleFormPost(opts: HandleOptions): Promise<Response> {
-  const { request, kind, send, to, serviceSlugs, business } = opts;
+  const { request, kind, send, to, serviceSlugs, business, serviceTitles, allow } = opts;
   const wantsJson = (request.headers.get('Accept') ?? '').includes('application/json');
 
   const success = () => (wantsJson ? json({ ok: true }, 200) : redirect(`/thanks?form=${kind}`));
@@ -56,7 +81,16 @@ export async function handleFormPost(opts: HandleOptions): Promise<Response> {
       ? json({ ok: false, message: `We couldn't send your request. Please call us at ${business.phoneDisplay}.` }, 502)
       : redirect(`/${kind}?status=error`);
   const invalid = (errors: FieldErrors) =>
-    wantsJson ? json({ ok: false, errors }, 422) : redirect(`/${kind}?status=invalid`);
+    wantsJson
+      ? json({ ok: false, errors }, 422)
+      : // Field names only, never what the visitor typed.
+        redirect(`/${kind}?status=invalid${Object.keys(errors).length ? `&fields=${Object.keys(errors).join(',')}` : ''}`);
+
+  if (allow && !allow()) {
+    return wantsJson
+      ? json({ ok: false, message: `Too many requests. Please try again later or call us at ${business.phoneDisplay}.` }, 429)
+      : redirect(`/${kind}?status=error`);
+  }
 
   let fields: RawFields;
   try {
@@ -77,7 +111,7 @@ export async function handleFormPost(opts: HandleOptions): Promise<Response> {
   } else {
     const result = validateBooking(fields, serviceSlugs);
     if (!result.ok) return invalid(result.errors);
-    email = buildBookingEmail(result.data, business);
+    email = buildBookingEmail(result.data, business, serviceTitles);
   }
 
   if (!to) {

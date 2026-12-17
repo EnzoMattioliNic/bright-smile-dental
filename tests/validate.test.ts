@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateBooking, validateContact } from '../src/lib/forms/validate';
+import { PHONE_PATTERN, validateBooking, validateContact } from '../src/lib/forms/validate';
 
 const slugs = ['teeth-cleaning', 'teeth-whitening', 'dental-implants'];
 
@@ -120,4 +120,18 @@ describe('validateBooking', () => {
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.data.newPatient).toBe(false);
   });
+});
+
+describe('PHONE_PATTERN (browser check) agrees with the server rule', () => {
+  const browser = new RegExp(`^(?:${PHONE_PATTERN})$`, 'v');
+  const samples = [
+    '512-555-0148', '(512) 555-0148', '512.555.0148', '5125550148', '+1 512 555 0148', '1-512-555-0148',
+    '555-0148', '512-555-01489', '2-512-555-0148', 'call me', '512 555 0148 ext 2', '',
+  ];
+  for (const s of samples) {
+    it(`treats "${s}" the same in the browser and on the server`, () => {
+      const server = validateBooking({ ...goodBooking, phone: s }, slugs);
+      expect(browser.test(s)).toBe(server.ok);
+    });
+  }
 });

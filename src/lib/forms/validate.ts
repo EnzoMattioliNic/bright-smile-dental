@@ -64,6 +64,12 @@ function list(fields: RawFields, key: string): string[] {
   return all.map((s) => s.trim()).filter(Boolean);
 }
 
+/**
+ * Same rule as isUsPhone, for the HTML pattern attribute, so the browser catches a bad
+ * number before sending (important without JavaScript, where a server rejection reloads the page).
+ */
+export const PHONE_PATTERN = String.raw`[\s\(\)\.\+\-]*(?:1[\s\(\)\.\+\-]*)?(?:\d[\s\(\)\.\+\-]*){10}`;
+
 /** true for a 10-digit US number, with or without +1, spaces, dots, dashes or parentheses. */
 function isUsPhone(value: string): boolean {
   if (!/^[\d\s().+-]+$/.test(value)) return false;

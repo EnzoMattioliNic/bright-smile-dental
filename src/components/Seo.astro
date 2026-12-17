@@ -5,7 +5,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import business from '../data/business';
-import { blogPostingSchema, breadcrumbSchema, dentistSchema, pageTitle } from '../lib/seo';
+import { blogPostingSchema, breadcrumbSchema, canonicalUrl, dentistSchema, pageTitle } from '../lib/seo';
 import defaultShareImage from '../assets/og/hero-family.jpg';
 
 interface Props {
@@ -23,7 +23,7 @@ const { title, description, image, noindex = false, article, jsonLd = [] } = Ast
 
 const site = (Astro.site?.href ?? business.siteUrl).replace(/\/$/, '');
 const fullTitle = pageTitle(title);
-const canonical = new URL(Astro.url.pathname, site).href;
+const canonical = canonicalUrl(site, Astro.url.pathname);
 const blockIndexing = business.isDemo || noindex;
 
 // Share image: the hand-framed 1200×630 version of the page's photo (same file name in src/assets/og).
@@ -60,7 +60,8 @@ const structuredData = [
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{/* Pages kept out of search (404, thanks) don't name a canonical address. */}
+{!noindex && <link rel="canonical" href={canonical} />}
 {blockIndexing && <meta name="robots" content="noindex, nofollow" />}
 
 <meta property="og:type" content={article ? 'article' : 'website'} />

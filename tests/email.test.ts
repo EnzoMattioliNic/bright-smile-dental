@@ -54,3 +54,11 @@ describe('buildBookingEmail', () => {
     expect(mail.text).toContain('New patient: Yes');
   });
 });
+
+describe('service name in the booking e-mail', () => {
+  it('uses the service title from the site when there is one', () => {
+    const mail = buildBookingEmail({ ...booking, service: 'tmj-treatment' }, business, { 'tmj-treatment': 'TMJ treatment' });
+    expect(mail.subject).toContain('(TMJ treatment)');
+    expect(mail.html).toContain('TMJ treatment');
+  });
+});

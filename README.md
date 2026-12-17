@@ -41,13 +41,14 @@ Para os formulários enviarem e-mail no seu computador, copie `.env.example` par
 Faça nesta ordem. Depois de cada passo, rode `npm.cmd run dev` e confira.
 
 1. **Dados da empresa** em `src/data/business.ts`: nome, telefone, endereço, coordenadas, horários,
-   e-mails, ano de fundação, idiomas e o endereço final do site (`siteUrl`).
-   Troque também `site` em `astro.config.mjs` para o mesmo endereço.
+   e-mails, ano de fundação, idiomas, a linha embaixo do logo (`brandLine`) e o endereço final do
+   site (`siteUrl`, que o `astro.config.mjs` já lê daqui).
    Mude **`isDemo` para `false`**: isso libera o site para o Google.
 2. **Bloqueio do Google na Vercel:** apague o bloco `X-Robots-Tag` de `vercel.json`.
    Se esquecer, `npm.cmd test` falha e avisa.
-3. **Aviso de demo:** tire "Demo website — fictional business" de `src/components/Footer.astro`.
-   O aviso "Sample reviews" some sozinho quando nenhum depoimento tiver `fictional: true`.
+3. **Aviso de demo:** o "Demo website — fictional business" do rodapé some sozinho com `isDemo: false`
+   (junto com o link "Photo credits"). O aviso "Sample reviews" some quando nenhum depoimento tiver
+   `fictional: true`.
 4. **Cores e fontes** em `src/styles/tokens.css`.
 5. **Fotos:** substitua os arquivos em `src/assets/` pelas fotos do cliente (de preferência, fotos reais
    da equipe e do consultório). Atualize `src/data/credits.ts` ou remova a página `/credits`.
@@ -64,6 +65,8 @@ Faça nesta ordem. Depois de cada passo, rode `npm.cmd run dev` e confira.
    domínio, por exemplo `Bright Smile <forms@clinica.com>`.
 10. **Variáveis na Vercel** (Settings → Environments → Production): `RESEND_API_KEY` (tipo Secret) e
     `FORMS_TO_EMAIL` (o e-mail da recepção). Depois, faça um Redeploy.
+    Os formulários já aceitam no máximo 5 envios a cada 10 minutos por visitante. Se o site receber muito
+    spam, crie também uma regra de limite (Rate Limiting) em Firewall, no painel da Vercel.
 11. **Domínio próprio** na Vercel (Settings → Domains) e, por fim, envie o site ao Google Search Console.
 
 ## Qualidade

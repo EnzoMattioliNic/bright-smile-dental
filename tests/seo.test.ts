@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import business from '../src/data/business';
-import { blogPostingSchema, breadcrumbSchema, dentistSchema, pageTitle, robotsTxt } from '../src/lib/seo';
+import { blogPostingSchema, breadcrumbSchema, canonicalUrl, dentistSchema, pageTitle, robotsTxt } from '../src/lib/seo';
 
 describe('robotsTxt', () => {
   it('blocks every crawler on the demo site', () => {
@@ -94,5 +94,21 @@ describe('blogPostingSchema', () => {
     expect(s.author).toEqual({ '@type': 'Person', name: 'Dr. Aisha Bennett, DMD' });
     expect(s.mainEntityOfPage).toBe('https://x.app/blog/whitening/');
     expect(s.image).toBe('https://x.app/og.jpg');
+  });
+});
+
+describe('canonicalUrl', () => {
+  it('always ends page addresses with a slash, like the sitemap', () => {
+    expect(canonicalUrl('https://x.app', '/book')).toBe('https://x.app/book/');
+    expect(canonicalUrl('https://x.app/', '/about/')).toBe('https://x.app/about/');
+    expect(canonicalUrl('https://x.app', '/')).toBe('https://x.app/');
+  });
+});
+
+describe('site address', () => {
+  it('astro.config.mjs takes the site address from business.ts (one place to change)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const config = readFileSync('astro.config.mjs', 'utf8');
+    expect(config).toContain('site: business.siteUrl');
   });
 });

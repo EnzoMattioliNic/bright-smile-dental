@@ -12,6 +12,12 @@ export function robotsTxt(isDemo: boolean, siteUrl: string): string {
 }
 
 /** 'Teeth Whitening' → 'Teeth Whitening | Bright Smile Family Dental'; no title → the business name. */
+/** Full page address, always ending in "/" so it matches the sitemap (Astro's default trailing slash). */
+export function canonicalUrl(site: string, pathname: string): string {
+  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return new URL(path, site.replace(/\/?$/, '/')).href;
+}
+
 export function pageTitle(title?: string): string {
   return title ? `${title} | ${business.name}` : business.name;
 }

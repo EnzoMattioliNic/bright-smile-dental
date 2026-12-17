@@ -11,7 +11,7 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
   <a class="brand" href="/" aria-label={`${business.name}, home`}>
     <span class="brand__name">{business.shortName}</span>
     <SmileStroke variant="logo" class="brand__smile" />
-    <span class="brand__sub">Family Dental, Austin TX</span>
+    <span class="brand__sub">{business.brandLine}</span>
   </a>
 
   <nav class="nav" aria-label="Main">
@@ -39,6 +39,9 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
       <path class="bar bar--3" d="M3 19h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
     </svg>
   </button>
+
+  <!-- Without JavaScript the toggle can't open anything, so a plain link to the footer menu stands in. -->
+  <a class="menu-link" href="#footer-nav">Menu</a>
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav aria-label="Main (mobile)">
@@ -155,6 +158,14 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
     text-decoration: underline;
   }
 
+  .menu-link {
+    display: none;
+    margin-left: auto;
+    padding: 8px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
   .menu-toggle {
     display: none;
     margin-left: auto;
@@ -228,7 +239,11 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
       display: none;
     }
 
-    .menu-toggle {
+    :global(html.js) .menu-toggle {
+      display: inline-flex;
+    }
+
+    :global(html:not(.js)) .menu-link {
       display: inline-flex;
     }
   }

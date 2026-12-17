@@ -25,7 +25,8 @@ export function escapeHtml(s: string): string {
 }
 
 /** 'teeth-cleaning' → 'Teeth Cleaning'; 'other' → 'Other'. */
-export function serviceLabel(slug: string): string {
+export function serviceLabel(slug: string, titles: Record<string, string> = {}): string {
+  if (titles[slug]) return titles[slug];
   return slug
     .split('-')
     .filter(Boolean)
@@ -69,8 +70,8 @@ export function buildContactEmail(input: ContactInput, b: Business): EmailConten
   };
 }
 
-export function buildBookingEmail(input: BookingInput, b: Business): EmailContent {
-  const service = serviceLabel(input.service);
+export function buildBookingEmail(input: BookingInput, b: Business, serviceTitles: Record<string, string> = {}): EmailContent {
+  const service = serviceLabel(input.service, serviceTitles);
   const rows: Row[] = [
     ['Name', input.name],
     ['Email', input.email],

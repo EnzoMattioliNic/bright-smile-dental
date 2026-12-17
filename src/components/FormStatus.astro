@@ -12,8 +12,27 @@ const messages = {
   fix: 'Please fix the highlighted fields.',
 };
 
+/** Names for the fields listed in ?fields= (sent by the server after a no-JavaScript post). */
+const FIELD_NAMES: Record<string, string> = {
+  name: 'your name',
+  email: 'email',
+  phone: 'phone',
+  service: 'what the visit is for',
+  newPatient: 'whether you’re new to our office',
+  days: 'days that work for you',
+  message: 'message',
+  notes: 'notes',
+};
+
 const status = Astro.url.searchParams.get('status');
-const initial = status === 'invalid' || status === 'error' ? messages[status] : '';
+const fields = (Astro.url.searchParams.get('fields') ?? '')
+  .split(',')
+  .map((f) => FIELD_NAMES[f])
+  .filter(Boolean);
+const invalidMessage = fields.length
+  ? `Please check ${fields.join(', ')}. Nothing was sent yet. Your browser’s Back button usually brings back what you typed, or call us at ${business.phoneDisplay}.`
+  : messages.invalid;
+const initial = status === 'invalid' ? invalidMessage : status === 'error' ? messages.error : '';
 ---
 
 <div
@@ -23,6 +42,8 @@ const initial = status === 'invalid' || status === 'error' ? messages[status] : 
   data-msg-error={messages.error}
   data-msg-fix={messages.fix}
   aria-live="polite"
+  tabindex={initial ? -1 : undefined}
+  autofocus={initial ? true : undefined}
 >
   {initial && <p>{initial}</p>}
 </div>
@@ -43,5 +64,16 @@ const initial = status === 'invalid' || status === 'error' ? messages[status] : 
 
   .form-status :global(p) {
     margin: 0;
+  }
+</style>
+
+<style>
+  /* Focus lands here after a no-JavaScript redirect so screen readers read it; no ring needed on a message. */
+  .form-status {
+    scroll-margin: 120px 0 140px;
+  }
+
+  .form-status:focus {
+    outline: none;
   }
 </style>

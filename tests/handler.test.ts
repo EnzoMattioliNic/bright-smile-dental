@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import business from '../src/data/business';
-import { handleFormPost, type SendFn } from '../src/lib/forms/handler';
+import { createRateLimiter, handleFormPost, type SendFn } from '../src/lib/forms/handler';
 
 const slugs = ['teeth-cleaning', 'teeth-whitening', 'dental-implants'];
 const TO = 'owner@example.com';
@@ -70,7 +70,7 @@ describe('handleFormPost', () => {
   it('redirects an invalid plain form post back with status=invalid', async () => {
     const res = await run(bookingForm({ email: 'nope' }), false, vi.fn<SendFn>(async () => {}), TO);
     expect(res.status).toBe(303);
-    expect(res.headers.get('Location')).toBe('/book?status=invalid');
+    expect(res.headers.get('Location')).toBe('/book?status=invalid&fields=email');
   });
 
   it('reports a send failure', async () => {
@@ -107,6 +107,35 @@ describe('handleFormPost', () => {
       serviceSlugs: slugs,
       business,
     });
-    expect(res.headers.get('Location')).toBe('/contact?status=invalid');
+    expect(res.headers.get('Location')).toBe('/contact?status=invalid&fields=email');
+  });
+});
+
+describe('without JavaScript, an invalid form says which fields to fix', () => {
+  it('lists the field names (never the values) in the redirect', async () => {
+    const send = vi.fn<SendFn>(async () => {});
+    const res = await run(bookingForm({ phone: '555-0148', newPatient: '' }), false, send, TO);
+    expect(res.headers.get('Location')).toBe('/book?status=invalid&fields=phone,newPatient');
+  });
+});
+
+describe('rate limit', () => {
+  it('stops a flood from one address and lets it through again later', () => {
+    const limiter = createRateLimiter({ limit: 3, windowMs: 60_000 });
+    const t = 1_000_000;
+    expect([1, 2, 3].map(() => limiter('1.2.3.4', t))).toEqual([true, true, true]);
+    expect(limiter('1.2.3.4', t + 10)).toBe(false);
+    expect(limiter('5.6.7.8', t + 10)).toBe(true);
+    expect(limiter('1.2.3.4', t + 60_001)).toBe(true);
+  });
+
+  it('answers 429 without sending when the limit is reached', async () => {
+    const send = vi.fn<SendFn>(async () => {});
+    const res = await handleFormPost({
+      request: post(bookingForm(), true), kind: 'book', send, to: TO, serviceSlugs: slugs, business, allow: () => false,
+    });
+    expect(res.status).toBe(429);
+    expect(send).not.toHaveBeenCalled();
+    expect((await res.json()).message).toContain('(512) 555-0148');
   });
 });
