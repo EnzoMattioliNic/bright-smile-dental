@@ -47,6 +47,7 @@ const MESSAGES = {
   days: 'Pick at least one day that works for you.',
   daysInvalid: 'Please pick days from Monday to Friday.',
   timeOfDay: 'Please choose a time of day.',
+  newPatient: 'Please tell us if this is your first visit.',
 };
 
 /** First value of a field, trimmed. Repeated fields (checkboxes) give their first value. */
@@ -117,7 +118,10 @@ export function validateBooking(fields: RawFields, serviceSlugs: string[]): Resu
   const notes = text(fields, 'notes');
   if (notes.length > MAX_TEXT) errors.notes = MESSAGES.notesLong;
 
-  const newPatient = ['yes', 'true', 'on'].includes(text(fields, 'newPatient').toLowerCase());
+  // No default: a skipped answer must not reach the office as "No".
+  const rawNew = text(fields, 'newPatient').toLowerCase();
+  const newPatient = ['yes', 'true', 'on'].includes(rawNew);
+  if (!newPatient && !['no', 'false'].includes(rawNew)) errors.newPatient = MESSAGES.newPatient;
 
   if (Object.keys(errors).length || !timeOfDay) return { ok: false, errors };
   return {

@@ -108,9 +108,15 @@ describe('validateBooking', () => {
     if (!r.ok) expect(r.errors.phone).toBe('Please enter a 10-digit US phone number.');
   });
 
-  it('treats a missing newPatient as false', () => {
+  it('requires an answer to "new patient" so the office never guesses', () => {
     const { newPatient: _n, ...rest } = goodBooking;
     const r = validateBooking(rest, slugs);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errors.newPatient).toBe('Please tell us if this is your first visit.');
+  });
+
+  it('turns newPatient "no" into false', () => {
+    const r = validateBooking({ ...goodBooking, newPatient: 'no' }, slugs);
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.data.newPatient).toBe(false);
   });

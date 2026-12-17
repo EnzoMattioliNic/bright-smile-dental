@@ -47,7 +47,8 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-action);
+  /* Dark sections set --focus-ring to a light color so the ring stays visible (WCAG 1.4.11). */
+  outline: 3px solid var(--focus-ring, var(--color-action));
   outline-offset: 3px;
   border-radius: 4px;
 }

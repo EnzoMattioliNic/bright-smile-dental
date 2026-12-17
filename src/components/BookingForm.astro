@@ -64,12 +64,13 @@ const preselected = selected && services.some((s) => s.slug === selected) ? sele
       <p class="field-error" id="book-service-error" data-error-for="service" hidden></p>
     </div>
 
-    <fieldset class="choices">
+    <fieldset class="choices" aria-describedby="book-new-error">
       <legend>Are you new to our office?</legend>
       <div class="chips">
-        <label class="chip"><input type="radio" name="newPatient" value="yes" /> Yes, first visit</label>
+        <label class="chip"><input type="radio" name="newPatient" value="yes" required /> Yes, first visit</label>
         <label class="chip"><input type="radio" name="newPatient" value="no" /> No, I’ve been here before</label>
       </div>
+      <p class="field-error" id="book-new-error" data-error-for="newPatient" hidden></p>
     </fieldset>
 
     <fieldset class="choices" aria-describedby="book-days-error">
